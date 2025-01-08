@@ -20,6 +20,7 @@ export default function RootLayout({
           attribute="class"
           disableTransitionOnChange
           themes={["light", "dark"]}
+          defaultTheme="dark"
         >
           {children}
         </ThemeProvider>
