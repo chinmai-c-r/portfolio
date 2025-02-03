@@ -15,6 +15,7 @@ export const useChat = () => {
   const messages = useChatStore((state) => state.messages);
   const streamingMessage = useChatStore((state) => state.streamingMessage);
   const inputText = useChatStore((state) => state.inputText);
+  const openAIKey = useChatStore((state) => state.openAIKey);
 
   useEffect(() => {
     socket = io(process.env.NEXT_PUBLIC_FASTAPI_URL, {
@@ -51,10 +52,14 @@ export const useChat = () => {
     e.preventDefault();
     if (inputText.trim()) {
       addMessage({ sender: "user", text: inputText });
-      socket.emit("user_message", inputText);
+      socket.emit("user_message", { text: inputText, openai_key: openAIKey });
       setInputText("");
     }
   };
 
-  return { chatContainerRef, sendMessage, streamingMessageRef };
+  return {
+    chatContainerRef,
+    sendMessage,
+    streamingMessageRef,
+  };
 };

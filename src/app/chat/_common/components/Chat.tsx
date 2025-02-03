@@ -3,6 +3,7 @@
 import { useChat } from "@/app/chat/_common/hooks/useChat";
 import {
   setInputText,
+  setOpenAIKey,
   useChatStore,
 } from "@/app/chat/_common/stores/useChatStore";
 import { Button } from "@/components/ui/button";
@@ -20,13 +21,23 @@ export default function Chat() {
   const messages = useChatStore((state) => state.messages);
   const streamingMessage = useChatStore((state) => state.streamingMessage);
   const inputText = useChatStore((state) => state.inputText);
+  const openAIKey = useChatStore((state) => state.openAIKey);
   const { chatContainerRef, sendMessage } = useChat();
 
   return (
     <div className="mx-auto max-w-4xl p-6">
       <Card className="h-[95vh] rounded-lg shadow-lg border border-muted">
         <CardHeader className="text-center">
-          <h2 className="text-lg font-semibold">Chat with Bot</h2>
+          <h2 className="text-lg font-semibold">
+            Chat with Bot ( Socket.io Python Fast API Example )
+          </h2>
+          <Input
+            type="password"
+            placeholder="Enter openai key"
+            value={openAIKey || ""}
+            onChange={(e) => setOpenAIKey(e.target.value)}
+            className="flex-1"
+          />
         </CardHeader>
         <CardContent className="h-[78vh]">
           <ScrollArea ref={chatContainerRef} className="h-full pr-4">
@@ -66,16 +77,23 @@ export default function Chat() {
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               className="flex-1"
+              disabled={!openAIKey}
             />
             <Button
               type="button"
               variant="secondary"
               size="icon"
               onClick={() => setInputText("")}
+              disabled={!openAIKey}
             >
               <RefreshCcwIcon />
             </Button>
-            <Button type="submit" variant="default" size="icon">
+            <Button
+              type="submit"
+              variant="default"
+              size="icon"
+              disabled={!openAIKey}
+            >
               <SendIcon />
             </Button>
           </form>
