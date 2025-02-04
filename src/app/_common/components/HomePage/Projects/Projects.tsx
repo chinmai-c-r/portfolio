@@ -51,7 +51,7 @@ const Projects = () => {
                   </SwiperSlide>
                 ))}
               </Swiper>
-              <div className="mt-4 flex flex-col space-y-4  p-4 h-full border-t border-muted rounded-lg">
+              <div className="mt-4 flex flex-col space-y-4  p-4 h-full border-t border-gray-200">
                 <h3 className="text-2xl font-semibold text-primary">
                   {project.name}
                 </h3>
