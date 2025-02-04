@@ -124,7 +124,7 @@ const HeroSection = () => {
           to deliver modern, user-focused applications.
         </motion.p>
         <Link
-          to="experience-section"
+          to="portfolio-section"
           smooth={true}
           duration={800}
           offset={-70}

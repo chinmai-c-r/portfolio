@@ -3,17 +3,16 @@
 import { useChat } from "@/app/chat/_common/hooks/useChat";
 import {
   setInputText,
-  setOpenAIKey,
   useChatStore,
 } from "@/app/chat/_common/stores/useChatStore";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Card,
   CardContent,
   CardFooter,
   CardHeader,
 } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { RefreshCcwIcon, SendIcon } from "lucide-react";
 
@@ -21,25 +20,25 @@ export default function Chat() {
   const messages = useChatStore((state) => state.messages);
   const streamingMessage = useChatStore((state) => state.streamingMessage);
   const inputText = useChatStore((state) => state.inputText);
-  const openAIKey = useChatStore((state) => state.openAIKey);
+  // const openAIKey = useChatStore((state) => state.openAIKey);
   const { chatContainerRef, sendMessage } = useChat();
 
   return (
-    <div className="mx-auto max-w-4xl p-6">
-      <Card className="h-[95vh] rounded-lg shadow-lg border border-muted">
+    <div className="p-6 h-full max-w-4xl w-full">
+      <Card className="h-full rounded-lg shadow-lg border border-muted flex flex-col justify-items-start relative">
         <CardHeader className="text-center">
           <h2 className="text-lg font-semibold">
-            Chat with Bot ( Socket.io Python Fast API Example )
+            Chat with Bot ( Socket.io, Python Fast API, Deep Seek AI Example )
           </h2>
-          <Input
+          {/* <Input
             type="password"
             placeholder="Enter openai key"
             value={openAIKey || ""}
             onChange={(e) => setOpenAIKey(e.target.value)}
             className="flex-1"
-          />
+          /> */}
         </CardHeader>
-        <CardContent className="h-[78vh]">
+        <CardContent className="h-full overflow-hidden">
           <ScrollArea ref={chatContainerRef} className="h-full pr-4">
             {messages.map((msg, index) => (
               <div
@@ -60,6 +59,7 @@ export default function Chat() {
                 </div>
               </div>
             ))}
+
             {streamingMessage && (
               <div className="mb-4 flex justify-start">
                 <div className="rounded-md bg-muted px-4 py-2 text-muted-foreground">
@@ -77,23 +77,16 @@ export default function Chat() {
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               className="flex-1"
-              disabled={!openAIKey}
             />
             <Button
               type="button"
               variant="secondary"
               size="icon"
               onClick={() => setInputText("")}
-              disabled={!openAIKey}
             >
               <RefreshCcwIcon />
             </Button>
-            <Button
-              type="submit"
-              variant="default"
-              size="icon"
-              disabled={!openAIKey}
-            >
+            <Button type="submit" variant="default" size="icon">
               <SendIcon />
             </Button>
           </form>

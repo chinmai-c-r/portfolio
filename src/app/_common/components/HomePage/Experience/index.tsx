@@ -49,7 +49,7 @@ const ExperienceSection = () => {
               key={index}
               className="experience-card bg-secondary p-6 rounded-lg overflow-hidden"
               whileHover={{
-                scale: 1.2  ,
+                scale: 1.2,
               }}
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
