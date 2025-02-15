@@ -26,7 +26,7 @@ const Footer = () => {
           </p>{" "}
           <p>
             <a
-              href="https://github.com/chinmaicraglint"
+              href="https://github.com/chinmai-c-r"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:underline"
