@@ -54,7 +54,15 @@ export const projects: {
     description:
       "Simple portfolio chat app with bot. Built in just 2 hours to explore web sockets and python fast api. I used socket.io for web sockets and python fast api for backend. I also used deep seek ai for bot.",
     images: ["/images/chat-app/image.png"],
-    link: process.env.NEXT_PUBLIC_APP_URL! + "/chat",
+    link: process.env.NEXT_PUBLIC_APP_URL! + "/chat-fastapi-websocket",
+    technologies: ["Socket.io", "Python Fast API", "Deep Seek AI", "Next.js"],
+  },
+  {
+    name: "Chat App Vercel Sdk SSE (Server Sent Events)",
+    description:
+      "Simple chat app with bot. Uses Vercel Ai sdk where streaming is enabled via SSE (Server Sent Events) which is more efficient than web socket",
+    images: ["/images/chat-app/vercel-sse.png"],
+    link: process.env.NEXT_PUBLIC_APP_URL! + "/chat-vercel-sdk",
     technologies: ["Socket.io", "Python Fast API", "Deep Seek AI", "Next.js"],
   },
 ];
