@@ -1,10 +1,5 @@
 "use client";
 
-import { useChat } from "@/app/chat/_common/hooks/useChat";
-import {
-  setInputText,
-  useChatStore,
-} from "@/app/chat/_common/stores/useChatStore";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -15,6 +10,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { RefreshCcwIcon, SendIcon } from "lucide-react";
+import { setInputText, useChatStore } from "../stores/useChatStore";
+import { useChat } from "../hooks/useChat";
 
 export default function Chat() {
   const messages = useChatStore((state) => state.messages);
