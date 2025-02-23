@@ -17,7 +17,6 @@ export default function Chat() {
   const messages = useChatStore((state) => state.messages);
   const streamingMessage = useChatStore((state) => state.streamingMessage);
   const inputText = useChatStore((state) => state.inputText);
-  // const openAIKey = useChatStore((state) => state.openAIKey);
   const { chatContainerRef, sendMessage } = useChat();
 
   return (
@@ -27,13 +26,6 @@ export default function Chat() {
           <h2 className="text-lg font-semibold">
             Chat with Bot ( Socket.io, Python Fast API, Deep Seek AI Example )
           </h2>
-          {/* <Input
-            type="password"
-            placeholder="Enter openai key"
-            value={openAIKey || ""}
-            onChange={(e) => setOpenAIKey(e.target.value)}
-            className="flex-1"
-          /> */}
         </CardHeader>
         <CardContent className="h-full overflow-hidden">
           <ScrollArea ref={chatContainerRef} className="h-full pr-4">
