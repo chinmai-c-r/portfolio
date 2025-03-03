@@ -41,15 +41,11 @@ const Projects = () => {
             768: { slidesPerView: 2 }, // Tablets
             1024: { slidesPerView: 3 }, // Small desktops
             1280: { slidesPerView: 4 }, // Large screens
-            14400: { slidesPerView: 5 }, // Large screens
+            1440: { slidesPerView: 5 }, // Large screens
           }}
-          className="rounded-lg shadow-lg"
         >
           {projects.map((project, index) => (
-            <SwiperSlide
-              key={index}
-              className="bg-white p-4 rounded-lg shadow-md"
-            >
+            <SwiperSlide key={index} className="bg-white p-4 rounded-lg">
               <Swiper
                 modules={[Pagination, Autoplay]}
                 spaceBetween={10}

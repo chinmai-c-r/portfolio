@@ -13,14 +13,14 @@ export default function Chat() {
 
   return (
     <div className="w-full h-screen flex flex-row justify-center overflow-hidden p-6">
-      <div className="bg-background rounded-lg border border-muted max-w-2xl w-full h-full flex flex-col">
+      <div className="bg-background rounded-lg border border-muted max-w-2xl w-full h-full flex flex-col relative">
         {/* Header */}
         <h2 className="text-lg font-semibold p-4 border-b border-muted">
           Chat with Bot (Vercel AI SDK, SSE, Realtime)
         </h2>
 
         {/* Messages Container */}
-        <div className="flex flex-col overflow-y-auto p-4 space-y-3">
+        <div className="flex flex-col overflow-y-auto p-4 space-y-3 h-[calc(100vh-184px)]">
           {messages.map((m, index) => (
             <div
               key={index}
@@ -43,7 +43,7 @@ export default function Chat() {
         {/* Input Field */}
         <form
           onSubmit={handleSubmit}
-          className="w-full p-4 border-t border-muted"
+          className="w-full p-4 border-t border-muted absolute bottom-0"
         >
           <input
             className="w-full p-2 border rounded-lg focus:outline-none"

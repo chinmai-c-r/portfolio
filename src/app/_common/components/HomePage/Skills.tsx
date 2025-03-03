@@ -41,7 +41,7 @@ const SkillsSection = () => {
               y: 0,
               opacity: 1,
               duration: 1,
-              delay: index * 0.2,
+              delay: index * 0.05,
               scrollTrigger: {
                 trigger: skill,
                 start: "top 90%",
@@ -81,7 +81,7 @@ const SkillsSection = () => {
           className="text-4xl font-bold text-center mb-12"
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.5 }}
         >
           My Top <span className="text-primary">Skills</span>
         </motion.h2>
@@ -95,20 +95,7 @@ const SkillsSection = () => {
               }}
               whileHover={{ scale: 1.1, rotate: 5 }}
             >
-              <motion.span
-                className="inline-block"
-                animate={{
-                  y: [0, -10, 0],
-                  scale: [1, 1.1, 1],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  repeatType: "reverse",
-                }}
-              >
-                {skill}
-              </motion.span>
+              <motion.span className="inline-block">{skill}</motion.span>
             </motion.div>
           ))}
         </div>

@@ -93,8 +93,9 @@ const HeroSection = () => {
           custom={1}
           className="text-lg md:text-2xl text-gray-300 mb-8"
         >
-          Full-stack engineer with 4+ years of experience, leading development
-          at Aglint Inc. Specializing in{" "}
+          Results-driven Full Stack Engineer with a 4+ year track record of
+          taking ownership of full-cycle development for complex web
+          applications. Passionate about leveraging frameworks like
           <motion.span
             variants={highlightVariants}
             initial="hidden"
@@ -112,6 +113,15 @@ const HeroSection = () => {
           >
             TypeScript
           </motion.span>
+          ,{" "}
+          <motion.span
+            variants={highlightVariants}
+            initial="hidden"
+            animate="visible"
+            className="text-primary font-semibold"
+          >
+            Node.js
+          </motion.span>
           , and{" "}
           <motion.span
             variants={highlightVariants}
@@ -119,9 +129,9 @@ const HeroSection = () => {
             animate="visible"
             className="text-primary font-semibold"
           >
-            Python FastAPI
+            Python
           </motion.span>{" "}
-          to deliver modern, user-focused applications.
+          to solve challenging problems and deliver impactful results.
         </motion.p>
         <Link
           to="portfolio-section"
@@ -130,11 +140,11 @@ const HeroSection = () => {
           offset={-70}
           className="cursor-pointer"
         >
-          <motion.button whileHover={{ scale: 1.1 }}>
+          <motion.div whileHover={{ scale: 1.1 }}>
             <Button size={"lg"} className="text-lg font-semibold">
               Explore My Work
             </Button>
-          </motion.button>
+          </motion.div>
         </Link>
       </div>
     </section>
