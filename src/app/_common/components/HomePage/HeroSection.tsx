@@ -95,7 +95,7 @@ const HeroSection = () => {
         >
           Results-driven Full Stack Engineer with a 4+ year track record of
           taking ownership of full-cycle development for complex web
-          applications. Passionate about leveraging frameworks like
+          applications. Passionate about leveraging frameworks like{" "}
           <motion.span
             variants={highlightVariants}
             initial="hidden"
@@ -104,7 +104,7 @@ const HeroSection = () => {
           >
             Next.js
           </motion.span>
-          ,{" "}
+          ,
           <motion.span
             variants={highlightVariants}
             initial="hidden"
