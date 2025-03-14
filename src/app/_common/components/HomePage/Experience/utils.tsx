@@ -1,8 +1,16 @@
 export const experiences = [
   {
+    company: "Pluralsight",
+    role: "Software Engineer",
+    logo: "/images/logo/pluralsight_logo.jpeg",
+    period: "Mar 2025 - Present",
+    description: <></>,
+  },
+  {
     company: "Aglint Inc",
     role: "Founding / Fullstack Engineer",
-    period: "Feb 2023 - Present",
+    logo: "/images/logo/aglint_hq_logo.jpeg",
+    period: "Feb 2023 - Feb 2025",
     description: (
       <div className="flex flex-col space-y-4 font-light">
         <p>
@@ -43,6 +51,7 @@ export const experiences = [
   {
     company: "Figmatic",
     role: "Full Stack Developer",
+    logo: "/images/logo/figmatic_logo.jpeg",
     period: "Nov 2021 - Feb 2023",
     description: (
       <div className="flex flex-col space-y-4 font-light">
@@ -78,6 +87,7 @@ export const experiences = [
   {
     company: "Shopgro",
     role: "Associate Software Engineer",
+    logo: "/images/logo/shopgro_logo.webp",
     period: "Jul 2020 - Oct 2021",
     description: (
       <div className="flex flex-col space-y-4 font-light">
@@ -109,6 +119,7 @@ export const experiences = [
   },
   {
     company: "Shopgro",
+    logo: "/images/logo/shopgro_logo.webp",
     role: "Engineer Intern",
     period: "Jan 2020 - Jun 2020",
     description: (

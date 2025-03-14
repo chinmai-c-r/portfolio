@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { experiences } from "./utils";
+import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,9 +61,18 @@ const ExperienceSection = () => {
                 onClick={() => toggleExpansion(index)}
               >
                 <div>
-                  <h3 className="text-2xl font-semibold text-primary">
-                    {experience.company}
-                  </h3>
+                  <div className="flex flex-row items-center space-x-1">
+                    <Image
+                      className="rounded-sm m-1"
+                      src={experience.logo}
+                      alt=""
+                      width={20}
+                      height={20}
+                    />
+                    <h3 className="text-2xl font-semibold text-primary">
+                      {experience.company}
+                    </h3>
+                  </div>
                   <p>{experience.role}</p>
                   <p className="text-gray-400">{experience.period}</p>
                 </div>
