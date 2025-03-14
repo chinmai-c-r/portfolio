@@ -4,7 +4,7 @@ export const experiences = [
     role: "Software Engineer",
     logo: "/images/logo/pluralsight_logo.jpeg",
     period: "Mar 2025 - Present",
-    description: <></>,
+    description: null,
   },
   {
     company: "Aglint Inc",

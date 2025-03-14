@@ -76,15 +76,17 @@ const ExperienceSection = () => {
                   <p>{experience.role}</p>
                   <p className="text-gray-400">{experience.period}</p>
                 </div>
-                <motion.span
-                  className="text-primary text-xl"
-                  animate={{
-                    rotate: expandedIndex === index ? 180 : 0,
-                  }}
-                  transition={{ duration: 0.5 }}
-                >
-                  ▼
-                </motion.span>
+                {experience.description && (
+                  <motion.span
+                    className="text-primary text-xl"
+                    animate={{
+                      rotate: expandedIndex === index ? 180 : 0,
+                    }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    ▼
+                  </motion.span>
+                )}
               </div>
               <motion.div
                 className="mt-4"
