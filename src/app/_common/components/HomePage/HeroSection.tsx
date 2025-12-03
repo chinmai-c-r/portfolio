@@ -93,7 +93,7 @@ const HeroSection = () => {
           custom={1}
           className="text-lg md:text-2xl text-gray-300 mb-8"
         >
-          Results-driven Full Stack Engineer with a 4+ year track record of
+          Results-driven Full Stack Engineer with a 5+ year track record of
           taking ownership of full-cycle development for complex web
           applications. Passionate about leveraging frameworks like{" "}
           <motion.span
@@ -104,7 +104,16 @@ const HeroSection = () => {
           >
             Next.js
           </motion.span>
-          ,
+          ,{" "}
+          <motion.span
+            variants={highlightVariants}
+            initial="hidden"
+            animate="visible"
+            className="text-primary font-semibold"
+          >
+            Postgres
+          </motion.span>
+          ,{" "}
           <motion.span
             variants={highlightVariants}
             initial="hidden"
@@ -129,7 +138,7 @@ const HeroSection = () => {
             animate="visible"
             className="text-primary font-semibold"
           >
-            Python
+            AWS
           </motion.span>{" "}
           to solve challenging problems and deliver impactful results.
         </motion.p>

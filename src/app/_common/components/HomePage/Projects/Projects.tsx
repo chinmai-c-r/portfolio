@@ -1,5 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
-import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import "swiper/css";
@@ -8,12 +12,6 @@ import "swiper/css/pagination";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { projects } from "./utils";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 
 const Projects = () => {
   return (
@@ -45,7 +43,10 @@ const Projects = () => {
           }}
         >
           {projects.map((project, index) => (
-            <SwiperSlide key={index} className="bg-white p-4 rounded-lg">
+            <SwiperSlide
+              key={index}
+              className="bg-background p-4 rounded-lg h-full"
+            >
               <Swiper
                 modules={[Pagination, Autoplay]}
                 spaceBetween={10}
@@ -59,18 +60,27 @@ const Projects = () => {
                     <img
                       src={image}
                       alt={`${project.name} image ${imgIndex + 1}`}
-                      className="w-full h-48 object-contain rounded-lg"
+                      className="w-full h-32 object-contain rounded-lg"
                     />
                   </SwiperSlide>
                 ))}
               </Swiper>
-              <div className="mt-4 flex flex-col space-y-4 p-4 h-full border-t border-gray-200">
+
+              <div className="mt-4 flex flex-col space-y-4 p-4 border-t">
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <p className="text-2xl font-semibold text-primary line-clamp-1">
-                        {project.name}
-                      </p>
+                      {project.link ? (
+                        <Link href={project.link} target="_blank">
+                          <p className="text-xl font-semibold text-primary line-clamp-1">
+                            {project.name}
+                          </p>
+                        </Link>
+                      ) : (
+                        <p className="text-xl font-semibold text-primary line-clamp-1">
+                          {project.name}
+                        </p>
+                      )}
                     </TooltipTrigger>
                     <TooltipContent>
                       <p className="max-w-xs">{project.name}</p>
@@ -80,7 +90,7 @@ const Projects = () => {
                 <TooltipProvider>
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <p className="text-gray-400 line-clamp-2 overflow-hidden">
+                      <p className="text-gray-400 line-clamp-3 overflow-hidden">
                         {project.description}
                       </p>
                     </TooltipTrigger>
@@ -89,27 +99,18 @@ const Projects = () => {
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
-                <div className="mt-4 flex flex-wrap gap-2 overflow-auto w-full">
-                  {project.technologies.map((tech, techIndex) => (
-                    <span
-                      key={techIndex}
-                      className="bg-primary text-primary-foreground px-2 py-1 rounded-lg text-xs opacity-60"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                {project.link ? (
-                  <div className="flex justify-end">
-                    <Link href={project.link} target="_blank">
-                      <Button size={"sm"}>View Project</Button>
-                    </Link>
+                <div className="min-h-[72px]">
+                  <div className="mt-4 flex flex-wrap gap-2 overflow-auto w-full">
+                    {project.technologies.map((tech, techIndex) => (
+                      <span
+                        key={techIndex}
+                        className="bg-primary text-primary-foreground px-2 py-1 rounded-lg text-xs opacity-60"
+                      >
+                        {tech}
+                      </span>
+                    ))}
                   </div>
-                ) : (
-                  <Button className="invisible" size={"sm"}>
-                    View Project
-                  </Button>
-                )}
+                </div>
               </div>
             </SwiperSlide>
           ))}

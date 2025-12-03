@@ -4,7 +4,33 @@ export const experiences = [
     role: "Software Engineer",
     logo: "/images/logo/pluralsight_logo.jpeg",
     period: "Mar 2025 - Present",
-    description: null,
+    description: (
+      <div className="flex flex-col space-y-4 font-light">
+        <ul className="space-y-4 relative">
+          {[
+            {
+              content: `Introduced SQS batch publishing for a Kafka-based video session topic with 5B+ records, optimizing user course-progress analytics. Additionally optimized database reads/writes and implemented index improvements, resulting in ~$10,000 in cost savings.`,
+            },
+            {
+              content: `Optimized the Analytics UI using React Query, reducing network load, improving caching efficiency, and delivering smoother, faster data experiences for end-users.`,
+            },
+            {
+              content: `Added Jest test setup to analytics React repo with 90%+ unit/integration coverage.`,
+            },
+            {
+              content: `Migrated multiple .NET APIs , NodeJS APIs and RabbitMQ listeners, improving user identity consistency and downstream analytics.`,
+            },
+          ].map(({ content }, index) => (
+            <li key={index} className="flex items-start space-x-2 ">
+              <div className="flex items-start space-x-2 relative animate-slide-in">
+                <span className="w-3 h-3 mt-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full animate-spin"></span>
+              </div>
+              <div>{content}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ),
   },
   {
     company: "Aglint Inc",
