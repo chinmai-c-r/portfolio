@@ -26,7 +26,7 @@ type ThemeConfig = {
 export const useThemeStore = create(
   persist<ThemeConfig>(
     (set) => ({
-      baseColor: "teal",
+      baseColor: "yellow",
       baseMode: "dark",
       baseRadius: 0.5,
       setBaseColor: (baseColor: ThemeConfig["baseColor"]) => set({ baseColor }),

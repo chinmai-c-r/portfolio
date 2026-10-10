@@ -6,6 +6,14 @@ export const projects: {
   technologies: string[];
 }[] = [
   {
+    name: "Crazy Rep",
+    description:
+      "My personal product: an AI-powered fitness community app. Share recipes, snap a photo for instant AI calorie and protein counts, get workouts built around your goals, and stay consistent with streaks and community likes. Designed, built and shipped end to end.",
+    images: ["/images/crazy-rep/hero.png"],
+    link: "https://www.crchinmai.com/",
+    technologies: ["AI Vision", "Calorie Scanner", "Workouts", "Community"],
+  },
+  {
     name: "Drawkit Next.js",
     description:
       "Its 2d and 3d illustration website. Built with Next.js, TypeScript, Tailwind CSS, Supabase DB. I built authentication, home page, detail page, search functionality and then stripe payment integration for premium users.",

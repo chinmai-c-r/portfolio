@@ -13,7 +13,6 @@ export function ThemeWrapper({
   className,
 }: ThemeWrapperProps) {
   const theme = useThemeStore();
-  console.log(theme);
 
   return (
     <div

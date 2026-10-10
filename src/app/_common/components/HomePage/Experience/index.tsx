@@ -1,119 +1,120 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { experiences } from "./utils";
-import Image from "next/image";
+"use client";
 
-gsap.registerPlugin(ScrollTrigger);
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import Image from "next/image";
+import { useRef, useState } from "react";
+import { Reveal, SectionTitle } from "../../fx/Reveal";
+import { experiences } from "./utils";
 
 const ExperienceSection = () => {
-  React.useEffect(() => {
-    gsap.fromTo(
-      ".experience-card",
-      { opacity: 0, y: 100, rotateY: 20 },
-      {
-        opacity: 1,
-        y: 0,
-        rotateY: 0,
-        duration: 1.2,
-        stagger: 0.3,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: "#experience-section",
-          start: "top 80%",
-        },
-      }
-    );
-  }, []);
-
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-
-  const toggleExpansion = (index: number) => {
-    setExpandedIndex(expandedIndex === index ? null : index);
-  };
+  const ref = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState<number | null>(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
   return (
-    <section id="experience-section" className="py-16 px-6">
-      <div className="max-w-4xl mx-auto">
-        <motion.h2
-          className="text-4xl font-bold text-center mb-12"
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-        >
-          My <span className="text-primary">Experience</span>
-        </motion.h2>
-        <div className="space-y-6">
-          {experiences.map((experience, index) => (
-            <motion.div
-              key={index}
-              className="experience-card bg-secondary p-6 rounded-lg overflow-hidden"
-              whileHover={{
-                scale: 1.05,
-              }}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-            >
-              <div
-                className="cursor-pointer flex justify-between items-center"
-                onClick={() => toggleExpansion(index)}
-              >
-                <div>
-                  <div className="flex flex-row items-center space-x-1">
-                    <Image
-                      className="rounded-sm m-1"
-                      src={experience.logo}
-                      alt=""
-                      width={20}
-                      height={20}
+    <section id="experience-section" className="bg-secondary/50 px-6 py-24">
+      <div className="mx-auto max-w-4xl">
+        <SectionTitle lead="My" accent="Journey" />
+        <div ref={ref} className="relative pl-10 md:pl-14">
+          <div className="absolute bottom-0 left-3 top-0 w-0.5 bg-border md:left-5" />
+          <motion.div
+            className="absolute bottom-0 left-3 top-0 w-0.5 origin-top bg-primary shadow-[0_0_12px_hsl(var(--primary))] md:left-5"
+            style={{ scaleY }}
+          />
+          <div className="space-y-8">
+            {experiences.map((exp, i) => {
+              const expandable = exp.points.length > 0;
+              const isOpen = open === i;
+              return (
+                <Reveal key={i} x={60} y={0}>
+                  <div className="relative">
+                    <motion.span
+                      className="absolute -left-[34px] top-7 h-4 w-4 rounded-full border-4 border-background bg-primary md:-left-[46px]"
+                      whileInView={{ scale: [0, 1.6, 1] }}
+                      viewport={{ once: true }}
                     />
-                    <h3 className="text-2xl font-semibold text-primary">
-                      {experience.company}
-                    </h3>
+                    <motion.div
+                      whileHover={{ x: 6 }}
+                      className={`rounded-xl border bg-background p-6 transition-shadow ${
+                        isOpen ? "shadow-[0_0_30px_-8px_hsl(var(--primary))]" : ""
+                      }`}
+                    >
+                      <div
+                        data-cursor
+                        className={`flex items-center justify-between gap-4 ${expandable ? "cursor-pointer" : ""}`}
+                        onClick={() => expandable && setOpen(isOpen ? null : i)}
+                      >
+                        <div className="flex items-center gap-4">
+                          {exp.logo ? (
+                            <Image
+                              src={exp.logo}
+                              alt=""
+                              width={44}
+                              height={44}
+                              unoptimized={exp.logo.endsWith(".svg")}
+                              className={`rounded-lg ${exp.logo.endsWith(".svg") ? "bg-white p-1.5" : ""}`}
+                            />
+                          ) : (
+                            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-xl font-black text-primary-foreground">
+                              {exp.company[0]}
+                            </span>
+                          )}
+                          <div>
+                            <h3 className="text-xl font-semibold text-primary md:text-2xl">
+                              {exp.company}
+                              <span className="ml-3 rounded-full border px-2 py-0.5 align-middle text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                                {exp.type}
+                              </span>
+                            </h3>
+                            <p>{exp.role}</p>
+                            <p className="text-sm text-muted-foreground">{exp.period}</p>
+                          </div>
+                        </div>
+                        {expandable && (
+                          <motion.span animate={{ rotate: isOpen ? 180 : 0 }} className="text-primary">
+                            ▼
+                          </motion.span>
+                        )}
+                      </div>
+                      {exp.summary && !expandable && (
+                        <p className="mt-4 font-light text-muted-foreground">{exp.summary}</p>
+                      )}
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.35 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="mt-4 space-y-4 font-light">
+                              {exp.summary && <p>{exp.summary}</p>}
+                              <ul className="space-y-3">
+                                {exp.points.map((p, j) => (
+                                  <motion.li
+                                    key={j}
+                                    initial={{ opacity: 0, x: -20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: 0.1 + j * 0.07 }}
+                                    className="flex items-start gap-3"
+                                  >
+                                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                                    {p}
+                                  </motion.li>
+                                ))}
+                              </ul>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </motion.div>
                   </div>
-                  <p>{experience.role}</p>
-                  <p className="text-gray-400">{experience.period}</p>
-                </div>
-                {experience.description && (
-                  <motion.span
-                    className="text-primary text-xl"
-                    animate={{
-                      rotate: expandedIndex === index ? 180 : 0,
-                    }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    ▼
-                  </motion.span>
-                )}
-              </div>
-              <motion.div
-                className="mt-4"
-                initial={false}
-                animate={{
-                  height: expandedIndex === index ? "auto" : 0,
-                  opacity: expandedIndex === index ? 1 : 0,
-                }}
-                style={{
-                  overflow: "hidden",
-                }}
-                transition={{ duration: 0.2, ease: "easeInOut" }}
-              >
-                <motion.div
-                  className="mt-2"
-                  initial={{ y: 10, opacity: 0 }}
-                  animate={{
-                    y: expandedIndex === index ? 0 : 10,
-                    opacity: expandedIndex === index ? 1 : 0,
-                  }}
-                  transition={{ duration: 0.6 }}
-                >
-                  {experience.description}
-                </motion.div>
-              </motion.div>
-            </motion.div>
-          ))}
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

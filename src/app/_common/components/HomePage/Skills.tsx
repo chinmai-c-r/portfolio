@@ -1,107 +1,44 @@
-import React, { useEffect, useRef } from "react";
+"use client";
+
 import { motion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SectionTitle } from "../fx/Reveal";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const skills = [
-  "React",
-  "Redux",
-  "TypeScript",
-  "AWS",
-  "GCP",
-  "Express",
-  "Next.js",
-  "PostgreSQL",
-  "Vercel",
-  "Python",
-  "LLM",
-  "Prisma",
-  "Playwright",
-  "React Native",
-  "Langchain",
-  "Python FastAPI",
-  "Jest",
+const rows = [
+  ["React", "Next.js", "TypeScript", "Redux", "React Query", "React Native", "Tailwind", "Jest", "Vitest", "Playwright"],
+  ["Node.js", "NestJS", "Express", "Python FastAPI", "PostgreSQL", "Prisma", "Kafka", "AWS", "Docker", "GCP", "Vercel", "BlazeMeter"],
+  ["LLMs", "LangChain", "AI Agents", "Vector Search", "System Design", "Mentoring", "Ownership"],
 ];
 
-const SkillsSection = () => {
-  const sectionRef = useRef<HTMLDivElement | null>(null);
-  const skillRefs = useRef<HTMLDivElement[]>([]);
-
-  useEffect(() => {
-    const context = gsap.context(() => {
-      // Parallax effect for skills
-      skillRefs.current.forEach((skill, index) => {
-        if (skill) {
-          gsap.fromTo(
-            skill,
-            { y: 50, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 1,
-              delay: index * 0.05,
-              scrollTrigger: {
-                trigger: skill,
-                start: "top 90%",
-                toggleActions: "play none none none",
-              },
-            }
-          );
-        }
-      });
-
-      // Background parallax effect
-      if (sectionRef.current) {
-        gsap.to(sectionRef.current, {
-          backgroundPosition: "50% 100%",
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
-    }, sectionRef);
-
-    return () => context.revert();
-  }, []);
-
-  return (
-    <section
-      id="skills-section"
-      ref={sectionRef}
-      className="py-16 px-6 bg-secondary"
+const Row = ({ items, reverse, speed }: { items: string[]; reverse?: boolean; speed: number }) => (
+  <div className="group flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+    <motion.div
+      className="flex shrink-0 gap-4 pr-4"
+      animate={{ x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
+      transition={{ repeat: Infinity, ease: "linear", duration: speed }}
+      style={{ width: "max-content" }}
     >
-      <div className="max-w-6xl mx-auto">
-        <motion.h2
-          className="text-4xl font-bold text-center mb-12"
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+      {[...items, ...items, ...items, ...items].map((s, i) => (
+        <span
+          key={i}
+          data-cursor
+          className="whitespace-nowrap rounded-full border bg-background px-6 py-3 text-lg font-medium transition-all hover:-translate-y-1 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_25px_hsl(var(--primary))]"
         >
-          My Top <span className="text-primary">Skills</span>
-        </motion.h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-          {skills.map((skill, index) => (
-            <motion.div
-              key={index}
-              className="skill-card p-4 bg-secondary-foreground rounded-lg shadow-lg text-center text-primary font-medium text-md cursor-pointer"
-              ref={(el) => {
-                skillRefs.current[index] = el!;
-              }}
-              whileHover={{ scale: 1.1, rotate: 5 }}
-            >
-              <motion.span className="inline-block">{skill}</motion.span>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+          {s}
+        </span>
+      ))}
+    </motion.div>
+  </div>
+);
+
+const SkillsSection = () => (
+  <section id="skills-section" className="overflow-hidden bg-secondary/50 py-24">
+    <SectionTitle lead="My" accent="Stack" />
+    <div className="space-y-5">
+      {rows.map((r, i) => (
+        <Row key={i} items={r} reverse={i % 2 === 1} speed={60 + i * 10} />
+      ))}
+    </div>
+  </section>
+);
 
 export default SkillsSection;
