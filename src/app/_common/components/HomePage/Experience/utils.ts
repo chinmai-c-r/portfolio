@@ -17,12 +17,12 @@ const base: Omit<Experience, "type">[] = [
     "role": "Software Development Engineer 2 (SDE 2)",
     "logo": "/images/logo/autodesk_logo.svg",
     "period": "Mar 2026 - Present",
-    "summary": "Full-stack engineering at enterprise scale: building services with NestJS and Next.js, deployed on AWS with Docker, bringing startup-honed ownership and speed to a large, mature engineering org.",
+    "summary": "Full-stack engineering on publisher-facing platforms: NestJS and Next.js on AWS, with ownership from backend APIs through reports UI.",
     "points": [
-      "Authored the engineering design for a new Next.js application and delivered its functionality end to end, from architecture and NestJS backend services to the UI, AWS deployment and release.",
-      "Improved Next.js application performance by re-architecting the authentication flow and eliminating critical performance bottlenecks, increasing the Lighthouse Performance Score from 50 to 90 while reducing LCP by 50% (3.0s → 1.5s).",
-      "Migrated the entire frontend unit test suite from Cypress to Vitest, saving around 20 minutes in the CI pipeline.",
-      "Designed and ran load tests with BlazeMeter to validate performance under peak traffic, identifying bottlenecks and improving application scalability, response times and reliability."
+      "Designed and delivered the publisher analytics platform, including backend design, REST APIs, Redis-backed caching, shared charting libraries, CSV export, and reports UI.",
+      "Developed a config-driven listing wizard that enables publishers to submit web, cloud, and MCP server products through a single scalable flow.",
+      "Improved Next.js application performance by re-architecting authentication flow and removing frontend bottlenecks, increasing the Lighthouse Performance Score from 50 to 90 and reducing LCP by 50% (3.0s → 1.5s).",
+      "Established load testing with BlazeMeter to establish a repeatable capacity baseline and identify performance bottlenecks."
     ]
   },
   {
