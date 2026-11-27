@@ -2,51 +2,71 @@
 
 import Counter from "../fx/Counter";
 import { Reveal, SectionTitle } from "../fx/Reveal";
-import TiltCard from "../fx/TiltCard";
 
-const stats = [
+const metrics = [
   { to: 6, suffix: "+", label: "Years in industry" },
-  { to: 5, suffix: "B+", label: "Records pipelines handled" },
-  { to: 2, suffix: "ms", label: "Vector search latency" },
-  { to: 6, suffix: "", label: "Teams, startup to enterprise" },
+  { to: 5, suffix: "B+", label: "Pipeline records" },
+  { to: 6, suffix: "", label: "Teams · startup → enterprise" },
 ];
+
+const traits = ["Curious", "Direct", "Ownership-first", "Mentor by default"];
 
 const About = () => (
   <section id="about-section" className="px-6 py-24">
     <div className="mx-auto max-w-5xl">
       <SectionTitle lead="Startup speed," accent="enterprise scale" />
-      <div className="grid items-center gap-10 md:grid-cols-2">
-        <Reveal x={-60} y={0}>
-          <div className="space-y-4 text-lg text-muted-foreground">
+
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-16">
+        <Reveal x={-40} y={0}>
+          <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>
               I&apos;m a Software Development Engineer 2 at{" "}
-              <span className="font-semibold text-primary">Autodesk</span>. Before that, I
-              was on the founding team of an AI recruiting startup, shipped
-              client products at an agency, and scaled analytics at Pluralsight.
+              <span className="font-semibold text-foreground">Autodesk</span>. Before that, I was on
+              the founding team of an AI recruiting startup, shipped client products at an agency,
+              and scaled analytics at Pluralsight.
             </p>
             <p>
-              That mix means I&apos;m equally comfortable moving fast with no
-              rulebook and navigating the rigor of large codebases, SLAs and
-              cross-team ownership.
+              That path left me comfortable whether the playbook is blank or the codebase is huge —
+              SLAs, reviews, and cross-team ownership included.
             </p>
             <p>
-              I care about boring-in-production systems, fast interfaces, and
-              leaving every codebase better than I found it.
+              I optimize for systems that stay calm in production, interfaces that feel fast, and
+              teams that move with shared context instead of heroics.
             </p>
+            <div className="pt-1">
+              <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
+                How I work
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {traits.map((trait) => (
+                  <li key={trait}>
+                    <span
+                      data-cursor
+                      className="inline-block rounded-full border border-border bg-background/80 px-3.5 py-1.5 text-sm text-foreground"
+                    >
+                      {trait}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </Reveal>
-        <div className="grid grid-cols-2 gap-4">
-          {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.1}>
-              <TiltCard className="rounded-xl border bg-secondary p-6 text-center">
-                <div className="text-4xl font-extrabold text-primary">
-                  <Counter to={s.to} suffix={s.suffix} />
-                </div>
-                <div className="mt-1 text-sm text-muted-foreground">{s.label}</div>
-              </TiltCard>
-            </Reveal>
-          ))}
-        </div>
+
+        <Reveal x={40} y={0} delay={0.1}>
+          <div className="overflow-hidden rounded-2xl border bg-secondary/40">
+            <ul className="divide-y divide-border sm:grid sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {metrics.map((m) => (
+                <li key={m.label} className="px-5 py-8 text-center sm:py-10">
+                  <p className="text-4xl font-extrabold tabular-nums tracking-tight text-primary">
+                    <Counter to={m.to} suffix={m.suffix} />
+                  </p>
+                  <p className="mt-2 text-sm leading-snug text-muted-foreground">{m.label}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </div>
   </section>

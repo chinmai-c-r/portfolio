@@ -1,42 +1,90 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { SectionTitle } from "../fx/Reveal";
+import { Reveal, SectionTitle } from "../fx/Reveal";
 
-const rows = [
-  ["React", "Next.js", "TypeScript", "Redux", "React Query", "React Native", "Tailwind", "Jest", "Vitest", "Playwright"],
-  ["Node.js", "NestJS", "Express", "Python FastAPI", "PostgreSQL", "Prisma", "Kafka", "AWS", "Docker", "GCP", "Vercel", "BlazeMeter"],
-  ["LLMs", "LangChain", "AI Agents", "Vector Search", "System Design", "Mentoring", "Ownership"],
-];
+const categories = [
+  {
+    title: "Frontend",
+    blurb: "Product UI, performance, and test coverage",
+    items: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Redux",
+      "React Query",
+      "React Native",
+      "Tailwind",
+      "Jest",
+      "Vitest",
+      "Playwright",
+    ],
+  },
+  {
+    title: "Backend & data",
+    blurb: "Services, persistence, pipelines, and load testing",
+    items: [
+      "Node.js",
+      "NestJS",
+      "Express",
+      "Python FastAPI",
+      "PostgreSQL",
+      "Prisma",
+      "Kafka",
+      "Redis",
+      "BlazeMeter",
+    ],
+  },
+  {
+    title: "Platform",
+    blurb: "Cloud, containers, and delivery",
+    items: ["AWS", "Docker", "GCP", "Vercel"],
+  },
+  {
+    title: "AI & craft",
+    blurb: "Agents, search, and how teams ship",
+    items: ["LLMs", "LangChain", "AI Agents", "Vector Search", "System Design", "Mentoring", "Ownership"],
+  },
+] as const;
 
-const Row = ({ items, reverse, speed }: { items: string[]; reverse?: boolean; speed: number }) => (
-  <div className="group flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-    <motion.div
-      className="flex shrink-0 gap-4 pr-4"
-      animate={{ x: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
-      transition={{ repeat: Infinity, ease: "linear", duration: speed }}
-      style={{ width: "max-content" }}
-    >
-      {[...items, ...items, ...items, ...items].map((s, i) => (
-        <span
-          key={i}
-          data-cursor
-          className="whitespace-nowrap rounded-full border bg-background px-6 py-3 text-lg font-medium transition-all hover:-translate-y-1 hover:border-primary hover:bg-primary hover:text-primary-foreground hover:shadow-[0_0_25px_hsl(var(--primary))]"
-        >
-          {s}
-        </span>
-      ))}
-    </motion.div>
-  </div>
+const SkillPill = ({ label }: { label: string }) => (
+  <span
+    data-cursor
+    className="rounded-md border border-border/80 bg-muted/40 px-3 py-1.5 text-sm text-foreground/90 transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+  >
+    {label}
+  </span>
 );
 
 const SkillsSection = () => (
-  <section id="skills-section" className="overflow-hidden bg-secondary/50 py-24">
-    <SectionTitle lead="My" accent="Stack" />
-    <div className="space-y-5">
-      {rows.map((r, i) => (
-        <Row key={i} items={r} reverse={i % 2 === 1} speed={60 + i * 10} />
-      ))}
+  <section id="skills-section" className="px-6 py-24">
+    <div className="mx-auto max-w-5xl">
+      <SectionTitle lead="My" accent="Stack" />
+      <Reveal className="mx-auto -mt-8 mb-12 max-w-2xl text-center text-muted-foreground">
+        <p className="text-lg">
+          Tools I reach for daily — grouped by how I actually use them on production systems.
+        </p>
+      </Reveal>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        {categories.map((cat, i) => (
+          <Reveal key={cat.title} delay={i * 0.08}>
+            <article className="group h-full rounded-2xl border bg-secondary/60 p-6 transition-shadow duration-300 hover:shadow-[0_0_40px_-12px_hsl(var(--primary)/0.35)] md:p-7">
+              <div className="flex items-center gap-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary ring-4 ring-primary/15" aria-hidden />
+                <h3 className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                  {cat.title}
+                </h3>
+              </div>
+              <p className="mt-3 text-sm text-muted-foreground">{cat.blurb}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {cat.items.map((item) => (
+                  <SkillPill key={item} label={item} />
+                ))}
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
     </div>
   </section>
 );
