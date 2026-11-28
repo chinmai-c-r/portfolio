@@ -1,41 +1,31 @@
-/** Stock-style walking footprint (toe toward -Y). */
-
+/** Solid bare-foot silhouette (matches journey-footprint.svg). Toes toward -Y. */
 export type FootSide = "left" | "right";
 
-const SOLE =
-  "M 0 10 C -7 8 -8 3.5 -7.5 -0.5 C -7 -4.5 -5.5 -8.5 -3.2 -10.5 " +
-  "C -1.4 -11.8 -0.4 -12.2 0 -12.5 C 0.4 -12.2 1.4 -11.8 3.2 -10.5 " +
-  "C 5.5 -8.5 7 -4.5 7.5 -0.5 C 8 3.5 7 8 0 10 Z";
+export const FOOT_W = 48;
+export const FOOT_H = 64;
+export const FOOT_ANCHOR_X = 24;
+export const FOOT_ANCHOR_Y = 32;
 
-const TOES: [number, number, number][] = [
-  [-4.5, -9.2, 1.6],
-  [-2.1, -10.6, 1.75],
-  [0, -11, 1.85],
-  [2.1, -10.6, 1.75],
-  [4.5, -9.2, 1.6],
+/** Sole: wide ball, narrow arch, rounded heel (left foot, big toe on the right). */
+const SOLE =
+  "M13 25 C9 30 12 39 15 46 C16.5 52 17 62 24 62 C31 62 32.5 54 30 48 C28 42 27 38 31 34 C37 30 41 24 38 20 C35 16 29 17 25 18 C20 16.5 15 19 13 25 Z";
+
+/** [cx, cy, rx, ry, rotation°] — big toe first, then four small toes arcing outward. */
+const TOES: [number, number, number, number, number][] = [
+  [34.5, 11, 4.6, 5.4, 12],
+  [26.5, 8, 3, 3.7, 4],
+  [19.5, 9, 2.7, 3.3, -8],
+  [14, 12.8, 2.4, 3, -20],
+  [10, 18, 2.1, 2.7, -32],
 ];
 
-export type FootVariant = "active" | "trail";
-
-export function Footprint({ side, variant = "active" }: { side: FootSide; variant?: FootVariant }) {
+export function Footprint({ side }: { side: FootSide }) {
   const mirror = side === "right";
-  const trail = variant === "trail";
-
   return (
-    <g transform={mirror ? "scale(-1, 1)" : undefined}>
-      <path
-        d={SOLE}
-        fill={trail ? "hsl(var(--muted-foreground) / 0.28)" : "hsl(var(--foreground))"}
-        stroke="none"
-      />
-      {TOES.map(([cx, cy, r], i) => (
-        <circle
-          key={i}
-          cx={cx}
-          cy={cy}
-          r={r}
-          fill={trail ? "hsl(var(--muted-foreground) / 0.32)" : "hsl(var(--foreground))"}
-        />
+    <g transform={mirror ? `translate(${FOOT_W} 0) scale(-1 1)` : undefined} fill="currentColor">
+      <path d={SOLE} />
+      {TOES.map(([cx, cy, rx, ry, rot], i) => (
+        <ellipse key={i} cx={cx} cy={cy} rx={rx} ry={ry} transform={`rotate(${rot} ${cx} ${cy})`} />
       ))}
     </g>
   );

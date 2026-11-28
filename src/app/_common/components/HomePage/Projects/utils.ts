@@ -1,4 +1,11 @@
-export type ProjectPreview = "autodesk-marketplace";
+export type ProjectPreview =
+  | "autodesk-marketplace"
+  | "pluralsight-analytics"
+  | "aglint-recruiting"
+  | "drawkit-marketplace"
+  | "ryki-crypto"
+  | "shopgro-seo"
+  | "coolerpower-builder";
 
 export type Project = {
   name: string;
@@ -38,6 +45,7 @@ export const projects: Project[] = [
       "Software engineer on the Platform Analytics team: optimized analytics UI with React Query, improved caching and network efficiency, and hardened quality with 90%+ Jest coverage. Backend work included Kafka/SQS batching for 5B+ video session records and API migrations for consistent learner identity.",
     note: "5B+ events",
     images: ["/images/projects/pluralsight-analytics.svg"],
+    preview: "pluralsight-analytics",
     previewUrl: "app.pluralsight.com/analytics/teams",
     link: "https://www.pluralsight.com/",
     technologies: ["React", "React Query", "TypeScript", "Kafka", "Analytics UI"],
@@ -51,22 +59,10 @@ export const projects: Project[] = [
       "Built the Aglint recruiting platform—resume and interview tooling for candidates plus employer workflows. Delivered Greenhouse/Lever/Ashby integrations, sub-2ms vector search, multi-tenant Supabase with RLS, and LangChain agents that cut manual scheduling work for recruiting teams.",
     note: "Multi-agent ATS",
     images: ["/images/projects/aglint.svg"],
+    preview: "aglint-recruiting",
     previewUrl: "hq.aglint.ai/recruiting/pipeline",
     link: null,
     technologies: ["Next.js", "FastAPI", "LangChain", "Supabase", "Vector Search"],
-  },
-  {
-    name: "Crazy Rep",
-    kind: "AI fitness community · iOS & web",
-    summary:
-      "Personal product: recipes, AI calorie scans from photos, goal-based workouts, streaks, and community—designed, built, and shipped end to end.",
-    description:
-      "My personal product: an AI-powered fitness community app. Share recipes, snap a photo for instant AI calorie and protein counts, get workouts built around your goals, and stay consistent with streaks and community likes. Designed, built and shipped end to end.",
-    note: "Shipped solo",
-    images: ["/images/crazy-rep/hero.png"],
-    previewUrl: "app.crchinmai.com/home",
-    link: "https://www.crchinmai.com/",
-    technologies: ["AI Vision", "Calorie Scanner", "Workouts", "Community"],
   },
   {
     name: "Drawkit Next.js",
@@ -77,6 +73,7 @@ export const projects: Project[] = [
       "Its 2d and 3d illustration website. Built with Next.js, TypeScript, Tailwind CSS, Supabase DB. I built authentication, home page, detail page, search functionality and then stripe payment integration for premium users.",
     note: "Stripe + auth",
     images: ["/images/projects/drawkit.svg"],
+    preview: "drawkit-marketplace",
     previewUrl: "drawkit.com/illustrations/3d",
     link: "https://drawkit.com",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase DB"],
@@ -90,6 +87,7 @@ export const projects: Project[] = [
       "Crypto currency investment tracking app . Built with React Native, TypeScript, Mongo DB. Also admin panel built with Next.js, TypeScript, Tailwind CSS, Supabase DB. I worked on front end and admin panel.",
     note: "Mobile + admin",
     images: ["/images/projects/ryki.svg"],
+    preview: "ryki-crypto",
     previewUrl: "app.ryki.io/portfolio",
     link: null,
     technologies: ["React Native", "TypeScript", "Mongo DB", "Next.js", "MUI"],
@@ -103,6 +101,7 @@ export const projects: Project[] = [
       "Its seo tool which increases footfall for local businesses. Built with Vue.js and Postgres DB. I worked on front end and website.",
     note: "Local SEO",
     images: ["/images/projects/shopgro.svg"],
+    preview: "shopgro-seo",
     previewUrl: "dashboard.shopgro.io/local-seo",
     link: null,
     technologies: ["Vue.js", "Postgres DB", "AWS"],
@@ -116,8 +115,22 @@ export const projects: Project[] = [
       "PC customisation website. Built with Next.js, TypeScript, Shopify for backend. I built home page, product detail page, cart page, checkout page, and then integrated with shopify.",
     note: "Headless Shopify",
     images: ["/images/projects/cooler-power.svg"],
+    preview: "coolerpower-builder",
     previewUrl: "shop.coolerpower.ca/products/custom-pc",
     link: "https://coolerpower.ca",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase DB"],
+  },
+  {
+    name: "Crazy Rep",
+    kind: "AI fitness community · iOS & web",
+    summary:
+      "Personal product: recipes, AI calorie scans from photos, goal-based workouts, streaks, and community—designed, built, and shipped end to end.",
+    description:
+      "My personal product: an AI-powered fitness community app. Share recipes, snap a photo for instant AI calorie and protein counts, get workouts built around your goals, and stay consistent with streaks and community likes. Designed, built and shipped end to end.",
+    note: "Shipped solo",
+    images: ["/images/crazy-rep/hero.png"],
+    previewUrl: "app.crchinmai.com/home",
+    link: "https://www.crchinmai.com/",
+    technologies: ["AI Vision", "Calorie Scanner", "Workouts", "Community"],
   },
 ];

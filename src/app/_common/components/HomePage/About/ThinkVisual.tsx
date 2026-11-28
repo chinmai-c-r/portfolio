@@ -1,16 +1,17 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { animate, motion, useMotionValue, useTransform } from "framer-motion";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { principles } from "./principles";
 
 const PATH_D =
-  "M 72 40 C 72 88, 44 118, 44 148 S 100 218, 100 248 S 44 318, 44 348 S 72 388, 72 420";
+  "M 172 40 C 172 88, 22 118, 22 148 S 275 218, 275 248 S 22 318, 22 348 S 172 388, 172 420";
 
 const NODE_POINTS = [
-  { x: 72, y: 40 },
-  { x: 44, y: 148 },
-  { x: 100, y: 248 },
-  { x: 72, y: 420 },
+  { x: 172, y: 40 },
+  { x: 22, y: 148 },
+  { x: 275, y: 248 },
+  { x: 172, y: 420 },
 ];
 
 type ThinkVisualProps = {
@@ -19,17 +20,63 @@ type ThinkVisualProps = {
 
 export default function ThinkVisual({ activeIndex }: ThinkVisualProps) {
   const active = principles[activeIndex] ?? principles[0];
-  const walker = NODE_POINTS[activeIndex] ?? NODE_POINTS[0];
+  const pathRef = useRef<SVGPathElement>(null);
+  const [fractions, setFractions] = useState<number[]>(() =>
+    NODE_POINTS.map((_, i) => i / (NODE_POINTS.length - 1)),
+  );
+  const progress = useMotionValue(0);
+
+  /** Measure where each node really sits along the path so line, walker and node stay in lockstep. */
+  useLayoutEffect(() => {
+    const path = pathRef.current;
+    if (!path) return;
+    const total = path.getTotalLength();
+    let from = 0;
+    const next = NODE_POINTS.map((n) => {
+      let best = from;
+      let bestD = Infinity;
+      for (let l = from; l <= total; l += total / 600) {
+        const p = path.getPointAtLength(l);
+        const d = (p.x - n.x) ** 2 + (p.y - n.y) ** 2;
+        if (d < bestD) {
+          bestD = d;
+          best = l;
+        }
+      }
+      from = best;
+      return best / total;
+    });
+    setFractions(next);
+    progress.set(next[0]);
+  }, [progress]);
+
+  useEffect(() => {
+    const controls = animate(progress, fractions[activeIndex] ?? 0, {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    });
+    return () => controls.stop();
+  }, [activeIndex, fractions, progress]);
+
+  const walkerX = useTransform(progress, (v) => {
+    const path = pathRef.current;
+    return path ? path.getPointAtLength(v * path.getTotalLength()).x : NODE_POINTS[0].x;
+  });
+  const walkerY = useTransform(progress, (v) => {
+    const path = pathRef.current;
+    return path ? path.getPointAtLength(v * path.getTotalLength()).y : NODE_POINTS[0].y;
+  });
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-8 lg:items-end lg:pr-6">
+    <div className="flex h-full w-full max-w-[312px] flex-col items-center justify-center gap-8 lg:mx-auto lg:items-stretch lg:pr-0">
       <svg
-        viewBox="0 0 144 448"
-        className="h-[min(64vh,460px)] w-auto max-w-[112px] shrink-0 overflow-visible"
+        viewBox="0 0 344 448"
+        className="h-[min(64vh,460px)] w-full min-w-[280px] max-w-[312px] shrink-0 overflow-visible"
         aria-hidden
         preserveAspectRatio="xMidYMid meet"
       >
         <path
+          ref={pathRef}
           d={PATH_D}
           fill="none"
           stroke="currentColor"
@@ -45,9 +92,7 @@ export default function ThinkVisual({ activeIndex }: ThinkVisualProps) {
           stroke="hsl(var(--primary))"
           strokeWidth={4}
           strokeLinecap="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: (activeIndex + 1) / principles.length }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          style={{ pathLength: progress }}
         />
 
         {principles.map((step, i) => {
@@ -73,11 +118,7 @@ export default function ThinkVisual({ activeIndex }: ThinkVisualProps) {
           );
         })}
 
-        <motion.g
-          initial={false}
-          animate={{ x: walker.x, y: walker.y }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <motion.g style={{ x: walkerX, y: walkerY }}>
           <circle r={5} className="fill-primary" />
           <circle r={12} className="fill-primary/25 animate-ping" />
         </motion.g>

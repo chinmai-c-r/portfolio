@@ -25,10 +25,15 @@ export function lenAtX(path: SVGPathElement, targetX: number, totalLen: number):
 export function pointAt(path: SVGPathElement, l: number, totalLen: number) {
   const len = Math.max(0, Math.min(totalLen, l));
   const a = path.getPointAtLength(len);
-  const b = path.getPointAtLength(Math.min(totalLen, len + 1));
-  const c = path.getPointAtLength(Math.max(0, len - 1));
-  const t = (Math.atan2(b.y - c.y, b.x - c.x) * 180) / Math.PI;
-  return { x: a.x, y: a.y, t };
+  const sample = Math.min(6, Math.max(2, totalLen * 0.004));
+  const b = path.getPointAtLength(Math.min(totalLen, len + sample));
+  const c = path.getPointAtLength(Math.max(0, len - sample));
+  const dx = b.x - c.x;
+  const dy = b.y - c.y;
+  const t = (Math.atan2(dy, dx) * 180) / Math.PI;
+  /** Local footprint toes point to -Y; rotate +90° so they follow path forward */
+  const footRot = t + 90;
+  return { x: a.x, y: a.y, t, footRot };
 }
 
 export const leafPath = (s: number) =>

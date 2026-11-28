@@ -1,62 +1,53 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import Counter from "../../fx/Counter";
 import ThinkVisual from "./ThinkVisual";
 import { metrics, principles, type Principle } from "./principles";
 
 function PrincipleRow({
   item,
-  index,
-  onEnter,
+  active,
+  rowRef,
 }: {
   item: Principle;
-  index: number;
-  onEnter: (index: number) => void;
+  active: boolean;
+  rowRef: (el: HTMLElement | null) => void;
 }) {
-  const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { margin: "-42% 0px -42% 0px" });
-
-  useEffect(() => {
-    if (inView) onEnter(index);
-  }, [inView, index, onEnter]);
+  const inView = active;
 
   return (
     <article
-      ref={ref}
+      ref={rowRef}
       className="flex min-h-[44vh] flex-col justify-center py-10 lg:min-h-[58vh] lg:py-12"
       aria-labelledby={`principle-${item.id}`}
     >
       <p
-        className={`font-mono text-sm font-medium uppercase tracking-[0.12em] transition-colors duration-400 ${
-          inView ? "text-muted-foreground" : "text-muted-foreground/45"
+        className={`font-mono text-sm font-medium uppercase tracking-[0.12em] transition-colors duration-500 ${
+          inView ? "text-primary" : "text-muted-foreground/45"
         }`}
       >
         Step {item.id} of {String(principles.length).padStart(2, "0")}
       </p>
       <h3
         id={`principle-${item.id}`}
-        className={`mt-2 max-w-xl text-[clamp(1.65rem,2.8vw,2.75rem)] font-semibold leading-[1.12] tracking-tight transition-colors duration-400 ${
+        className={`mt-2 max-w-xl text-[clamp(1.65rem,2.8vw,2.75rem)] font-semibold leading-[1.12] tracking-tight transition-colors duration-500 ${
           inView ? "text-foreground" : "text-muted-foreground/50"
         }`}
       >
         {item.title}
       </h3>
       <motion.p
-        className="mt-4 max-w-[38rem] overflow-hidden text-base leading-relaxed text-muted-foreground md:text-lg max-lg:!max-h-none max-lg:!opacity-100"
+        className="mt-4 max-w-[38rem] text-base leading-relaxed text-muted-foreground md:text-lg max-lg:!opacity-100"
         initial={false}
-        animate={{
-          opacity: inView ? 1 : 0.35,
-          y: inView ? 0 : 8,
-          maxHeight: inView ? 360 : 0,
-        }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        animate={{ opacity: inView ? 1 : 0.3, y: inView ? 0 : 8 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
         {item.body}
       </motion.p>
       <p
-        className={`mt-4 font-mono text-[11px] uppercase tracking-widest transition-opacity duration-300 ${
+        className={`mt-4 font-mono text-[11px] uppercase tracking-widest transition-opacity duration-500 ${
           inView ? "text-primary/80 opacity-100" : "opacity-0"
         }`}
       >
@@ -68,13 +59,38 @@ function PrincipleRow({
 
 const About = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const lastIndex = useRef(0);
+  const rows = useRef<(HTMLElement | null)[]>([]);
 
-  const onEnter = useCallback((index: number) => {
-    if (lastIndex.current !== index) {
-      lastIndex.current = index;
-      setActiveIndex(index);
-    }
+  /** Active step = the row whose centre is closest to the viewport centre, so text and visual always agree. */
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const mid = window.innerHeight * 0.5;
+      let best = 0;
+      let bestDist = Infinity;
+      rows.current.forEach((el, i) => {
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const d = Math.abs(r.top + r.height / 2 - mid);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      });
+      setActiveIndex(best);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
@@ -101,7 +117,7 @@ const About = () => {
           </p>
         </header>
 
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-[minmax(312px,2.35fr)_minmax(0,3fr)] lg:gap-14">
           <div className="max-lg:order-2 lg:sticky lg:top-[4.75rem] lg:self-start lg:h-[calc(100vh-5.5rem)]">
             <ThinkVisual activeIndex={activeIndex} />
           </div>
@@ -111,8 +127,10 @@ const About = () => {
               <PrincipleRow
                 key={item.id}
                 item={item}
-                index={i}
-                onEnter={onEnter}
+                active={i === activeIndex}
+                rowRef={(el) => {
+                  rows.current[i] = el;
+                }}
               />
             ))}
           </div>

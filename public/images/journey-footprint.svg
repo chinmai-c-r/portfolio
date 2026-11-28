@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" fill="currentColor">
+  <!-- Left foot, toes up. Solid silhouette with five toe ovals -->
+  <path d="M13 25 C9 30 12 39 15 46 C16.5 52 17 62 24 62 C31 62 32.5 54 30 48 C28 42 27 38 31 34 C37 30 41 24 38 20 C35 16 29 17 25 18 C20 16.5 15 19 13 25 Z" />
+  <ellipse cx="34.5" cy="11" rx="4.6" ry="5.4" transform="rotate(12 34.5 11)" />
+  <ellipse cx="26.5" cy="8" rx="3" ry="3.7" transform="rotate(4 26.5 8)" />
+  <ellipse cx="19.5" cy="9" rx="2.7" ry="3.3" transform="rotate(-8 19.5 9)" />
+  <ellipse cx="14" cy="12.8" rx="2.4" ry="3" transform="rotate(-20 14 12.8)" />
+  <ellipse cx="10" cy="18" rx="2.1" ry="2.7" transform="rotate(-32 10 18)" />
+</svg>

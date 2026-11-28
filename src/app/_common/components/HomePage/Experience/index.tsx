@@ -16,8 +16,10 @@ const NAV_OFFSET = 72;
 const timeline = [...experiences].reverse();
 const COUNT = timeline.length;
 const PANEL_VW = 88;
-const PAN_START = 0.1;
-const PAN_END = 0.9;
+const PAN_START = 0;
+const PAN_END = 0.78;
+/** After the last role the trail keeps going — the future is still unwritten. */
+const FUTURE_END = 0.97;
 const SECTION_VH = Math.round((COUNT + 0.55) * 82);
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -50,8 +52,8 @@ const ExperienceSection = () => {
 
   const lastPan = ((COUNT - 1) / COUNT) * 100;
   const trackX = useTransform(scrollYProgress, [PAN_START, PAN_END], ["0%", `-${lastPan}%`]);
-  const vineProgress = useTransform(scrollYProgress, [PAN_START, PAN_END], [0, 1.06]);
   const trailProgress = useTransform(scrollYProgress, [PAN_START, PAN_END], [0, 1]);
+  const futureProgress = useTransform(scrollYProgress, [PAN_END, FUTURE_END], [0, 1]);
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     const u = Math.max(0, Math.min(1, (v - PAN_START) / (PAN_END - PAN_START)));
@@ -71,7 +73,7 @@ const ExperienceSection = () => {
       {!deskReady ? (
         <div className="max-lg:hidden" style={{ height: `calc(100vh - ${NAV_OFFSET}px)` }} aria-hidden />
       ) : deskMode ? (
-        <JourneyDesk activeIndex={activeIndex} active={active} trackX={trackX} vineProgress={vineProgress} trailProgress={trailProgress} />
+        <JourneyDesk activeIndex={activeIndex} active={active} trackX={trackX} trailProgress={trailProgress} futureProgress={futureProgress} />
       ) : (
         <MobileTimeline />
       )}
@@ -83,14 +85,14 @@ function JourneyDesk({
   activeIndex,
   active,
   trackX,
-  vineProgress,
   trailProgress,
+  futureProgress,
 }: {
   activeIndex: number;
   active: (typeof timeline)[number];
   trackX: ReturnType<typeof useTransform<string, string>>;
-  vineProgress: ReturnType<typeof useTransform<number, number>>;
   trailProgress: ReturnType<typeof useTransform<number, number>>;
+  futureProgress: ReturnType<typeof useTransform<number, number>>;
 }) {
   return (
     <div
@@ -113,12 +115,6 @@ function JourneyDesk({
             </span>
             <span className="truncate text-right text-foreground">{active.company}</span>
           </div>
-          <span className="mt-2 block h-1 w-full overflow-hidden rounded-full bg-border">
-            <motion.span
-              className="block h-full origin-left rounded-full bg-primary"
-              style={{ scaleX: trailProgress }}
-            />
-          </span>
         </div>
       </header>
 
@@ -132,7 +128,7 @@ function JourneyDesk({
           ))}
         </motion.div>
         <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[230px] overflow-hidden">
-          <JourneyVine stageCount={COUNT} vineProgress={vineProgress} />
+          <JourneyVine stageCount={COUNT} progress={trailProgress} futureProgress={futureProgress} activeIndex={activeIndex} />
         </div>
       </div>
 
@@ -157,17 +153,19 @@ function JourneyPanel({
   const isPresent = index === COUNT - 1;
   const wrapClass =
     layout === "desk"
-      ? "flex w-[88vw] shrink-0 flex-col self-start px-[3vw] pb-2 pt-[calc(5.75rem+200px)]"
+      ? "flex w-[88vw] shrink-0 flex-col self-stretch px-[3vw] pb-5 pt-[240px]"
       : "flex w-full flex-col";
 
   return (
     <article className={wrapClass} aria-label={`${exp.company}, ${exp.role}`}>
       <motion.div
-        className={`flex w-full max-w-4xl flex-col rounded-xl border bg-card/95 p-5 shadow-sm backdrop-blur-sm md:p-6 ${
-          active ? "border-primary/40 shadow-[0_0_32px_-10px_hsl(var(--primary))]" : "border-border/60 opacity-90"
+        className={`relative flex min-h-0 w-full max-w-4xl flex-col overflow-hidden rounded-xl border p-5 backdrop-blur-sm transition-[border-color,background-color,box-shadow,filter] duration-500 md:p-6 ${
+          active
+            ? "border-primary/80 bg-gradient-to-br from-primary/10 via-card to-card shadow-[0_0_0_2px_hsl(var(--primary)/0.12),0_0_44px_-10px_hsl(var(--primary)/0.6)]"
+            : "border-border/50 bg-card/80 opacity-55 shadow-sm"
         }`}
-        animate={{ scale: active ? 1 : 0.98 }}
-        transition={{ duration: 0.35 }}
+        animate={{ scale: active ? 1.015 : 0.96, y: 0 }}
+        transition={{ type: "spring", stiffness: 220, damping: 22 }}
       >
         <div className="flex shrink-0 items-start gap-4 border-b border-border/50 pb-4">
           {exp.logo ? (
@@ -197,10 +195,10 @@ function JourneyPanel({
             </h3>
             <p className="text-base font-medium text-muted-foreground">{exp.company}</p>
           </div>
-          <span className="font-mono text-2xl font-bold tabular-nums text-muted-foreground/30">{pad(index + 1)}</span>
+          <span className={`font-mono text-2xl font-bold tabular-nums ${active ? "text-primary" : "text-muted-foreground/30"}`}>{pad(index + 1)}</span>
         </div>
 
-        <div className="mt-4 max-h-[min(calc(46vh+100px),calc(26rem+100px))] overflow-y-auto pr-1 [scrollbar-width:thin]">
+        <div className={`mt-4 pr-1 [scrollbar-width:thin] ${layout === "desk" ? "min-h-0 flex-1 overflow-y-auto" : ""}`}>
           {exp.summary ? (
             <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{exp.summary}</p>
           ) : null}

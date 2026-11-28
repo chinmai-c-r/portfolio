@@ -12,7 +12,7 @@ import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import ParticleField from "../../fx/ParticleField";
 import { Reveal } from "../../fx/Reveal";
-import AutodeskMarketplacePreview from "./AutodeskMarketplacePreview";
+import { isLightProjectPreview, PROJECT_PREVIEW_COMPONENTS } from "./projectPreviewMap";
 import { projects, type Project } from "./utils";
 
 const CODE_RAIN = [
@@ -98,7 +98,7 @@ const DeskAtmosphere = () => (
 );
 
 const PANEL_VW = 92;
-const PAN_START = 0.08;
+const PAN_START = 0.16;
 const PAN_END = 0.92;
 const NAV_OFFSET = 72;
 const COUNT = projects.length;
@@ -108,17 +108,18 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const ProjectViewport = ({
   project,
   interactive,
+  layout = "desk",
 }: {
   project: Project;
   interactive: boolean;
+  layout?: "desk" | "stack";
 }) => {
-  if (project.preview === "autodesk-marketplace") {
-    return (
-      <AutodeskMarketplacePreview
-        interactive={interactive}
-        className="absolute inset-0 h-full w-full"
-      />
-    );
+  const layoutClass =
+    layout === "desk" ? "absolute inset-0 h-full w-full" : "h-full w-full";
+
+  if (project.preview) {
+    const Preview = PROJECT_PREVIEW_COMPONENTS[project.preview];
+    return <Preview interactive={interactive} className={layoutClass} />;
   }
   return (
     <>
@@ -250,9 +251,7 @@ const WorkPanel = ({
             </div>
             <div
               className={`relative min-h-0 flex-1 ${
-                project.preview === "autodesk-marketplace"
-                  ? "bg-zinc-100"
-                  : "bg-zinc-950"
+                isLightProjectPreview(project.preview) ? "bg-zinc-100" : "bg-zinc-950"
               }`}
             >
               <ProjectViewport project={project} interactive={active} />
@@ -279,24 +278,10 @@ const MobileWorkList = () => (
         <article className="overflow-hidden rounded-2xl border bg-secondary/50">
           <div
             className={`relative aspect-[16/10] overflow-hidden ${
-              p.preview === "autodesk-marketplace"
-                ? "bg-zinc-100"
-                : "bg-zinc-900"
+              isLightProjectPreview(p.preview) ? "bg-zinc-100" : "bg-zinc-900"
             }`}
           >
-            {p.preview === "autodesk-marketplace" ? (
-              <AutodeskMarketplacePreview
-                interactive
-                className="h-full w-full"
-              />
-            ) : (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={p.images[0]}
-                alt=""
-                className="h-full w-full object-cover object-top"
-              />
-            )}
+            <ProjectViewport project={p} interactive layout="stack" />
           </div>
           <div className="space-y-3 p-6">
             <p className="font-mono text-xs uppercase tracking-widest text-primary">
@@ -353,12 +338,10 @@ const Projects = () => {
     [PAN_START, PAN_END * 0.9, PAN_END],
     ["0%", `-${lastProjectPan}%`, `-${endCardPan}%`],
   );
-  const planeRotateX = useTransform(scrollYProgress, [0, 0.12], [12, 4]);
+  const planeRotateX = useTransform(scrollYProgress, [0, 0.15], [40, 0]);
+  const planeRotateZ = useTransform(scrollYProgress, [0, 0.15], [-10, 0]);
   const planeRotateY = useTransform(smoothTiltX, (v) => v * 4);
-  const planeScale = useTransform(scrollYProgress, [0, 0.12], [0.96, 1]);
-  const panProgress = useTransform(scrollYProgress, (v) =>
-    Math.max(0, Math.min(1, (v - PAN_START) / (PAN_END - PAN_START))),
-  );
+  const planeScale = useTransform(scrollYProgress, [0, 0.15], [0.84, 1]);
   const scrollHintOpacity = useTransform(scrollYProgress, (v) => {
     const eased = 1 - (1 - Math.min(1, Math.max(0, v / 0.13))) ** 3;
     const u = Math.max(0, Math.min(1, (v - PAN_START) / (PAN_END - PAN_START)));
@@ -448,12 +431,6 @@ const Projects = () => {
                   {activeProject.name}
                 </span>
               </div>
-              <span className="h-0.5 w-full overflow-hidden rounded-full bg-border">
-                <motion.span
-                  className="block h-full w-full origin-left rounded-full bg-primary will-change-transform"
-                  style={{ scaleX: panProgress }}
-                />
-              </span>
             </div>
           </motion.header>
 
@@ -461,9 +438,11 @@ const Projects = () => {
             className="relative min-h-0 w-full flex-1 [transform-style:preserve-3d]"
             style={{
               rotateX: planeRotateX,
+              rotateZ: planeRotateZ,
               rotateY: planeRotateY,
               scale: planeScale,
-              transformPerspective: 1400,
+              transformPerspective: 1100,
+              transformOrigin: "50% 62%",
             }}
           >
             <div className="absolute inset-x-[3vw] top-1/2 h-[min(54vh,580px)] min-h-[400px] -translate-y-1/2 overflow-x-clip overflow-y-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black shadow-[0_50px_80px_-30px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,.06)]">
