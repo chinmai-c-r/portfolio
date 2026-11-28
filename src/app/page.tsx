@@ -23,7 +23,7 @@ export default function Home() {
       <Konami />
       <Nav />
       <ThemeSwitcher />
-      <main className="relative w-full">
+      <main className="relative w-full overflow-x-clip">
         <HeroSection />
         <About />
         <ExperienceSection />

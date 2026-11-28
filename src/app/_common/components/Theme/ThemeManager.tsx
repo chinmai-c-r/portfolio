@@ -2,23 +2,25 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useThemeStore } from "../../stores/useThemeStore";
+import { THEME_COLORS, useThemeStore, type ThemeColor } from "../../stores/useThemeStore";
 
-const colors = [
-  { name: "Zinc", value: "bg-zinc-950" },
-  { name: "Slate", value: "bg-slate-500" },
-  { name: "Stone", value: "bg-stone-500" },
-  { name: "Gray", value: "bg-gray-500" },
-  { name: "Neutral", value: "bg-neutral-500" },
-  { name: "Red", value: "bg-red-500" },
-  { name: "Rose", value: "bg-rose-500" },
-  { name: "Orange", value: "bg-orange-500" },
-  { name: "Green", value: "bg-green-500" },
-  { name: "Blue", value: "bg-blue-500" },
-  { name: "Yellow", value: "bg-yellow-500" },
-  { name: "Violet", value: "bg-violet-500" },
-  { name: "Teal", value: "bg-teal-500" },
-];
+const swatch: Record<ThemeColor, string> = {
+  zinc: "bg-zinc-950",
+  gray: "bg-gray-500",
+  rose: "bg-rose-500",
+  orange: "bg-orange-500",
+  green: "bg-green-500",
+  blue: "bg-blue-500",
+  cyan: "bg-cyan-500",
+  yellow: "bg-yellow-500",
+  violet: "bg-violet-400",
+};
+
+const colors = THEME_COLORS.map((name) => ({
+  name: name.charAt(0).toUpperCase() + name.slice(1),
+  value: swatch[name],
+  id: name,
+}));
 
 const radiusOptions = [0, 0.3, 0.5, 0.75, 1.0];
 
@@ -49,16 +51,12 @@ export default function ThemeManager() {
           <div className="grid grid-cols-3 gap-2">
             {colors.map((color) => (
               <Button
-                key={color.name}
+                key={color.id}
                 variant="outline"
                 className={`flex items-center justify-start space-x-2 ${
-                  baseColor.toLowerCase() === color.name.toLowerCase()
-                    ? "ring-2 ring-primary"
-                    : ""
+                  baseColor === color.id ? "ring-2 ring-primary" : ""
                 }`}
-                onClick={() =>
-                  setBaseColor(color.name.toLowerCase() as typeof baseColor)
-                }
+                onClick={() => setBaseColor(color.id)}
               >
                 <div className={`h-4 w-4 rounded-full ${color.value}`} />
                 <span>{color.name}</span>

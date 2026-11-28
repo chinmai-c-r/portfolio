@@ -9,7 +9,7 @@ import {
   useTransform,
 } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import ParticleField from "../../fx/ParticleField";
 import { Reveal } from "../../fx/Reveal";
 import AutodeskMarketplacePreview from "./AutodeskMarketplacePreview";
@@ -335,7 +335,8 @@ const Projects = () => {
   const stickRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [headerOpacity, setHeaderOpacity] = useState(0);
-  const [useDesk, setUseDesk] = useState(true);
+  const [useDesk, setUseDesk] = useState(false);
+  const [deskReady, setDeskReady] = useState(false);
 
   const tiltX = useMotionValue(0);
   const smoothTiltX = useSpring(tiltX, { stiffness: 80, damping: 20 });
@@ -371,11 +372,12 @@ const Projects = () => {
     setActiveIndex(Math.min(COUNT - 1, Math.round(u * (COUNT - 1))));
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setUseDesk(mq.matches && !reduce.matches);
     sync();
+    setDeskReady(true);
     mq.addEventListener("change", sync);
     reduce.addEventListener("change", sync);
     return () => {
@@ -390,9 +392,9 @@ const Projects = () => {
     <section
       id="portfolio-section"
       ref={sectionRef}
-      className="relative isolate border-y border-border/40 bg-gradient-to-b from-background via-secondary/40 to-background pt-12 lg:pt-16"
+      className="relative isolate overflow-x-clip border-y border-border/40 bg-gradient-to-b from-background via-secondary/40 to-background pt-12 lg:pt-16"
       aria-label="Selected work"
-      style={useDesk ? { height: `${(COUNT + 1) * 92}vh` } : undefined}
+      style={deskReady && useDesk ? { height: `${(COUNT + 1) * 92}vh` } : undefined}
     >
       <WorkSectionBackdrop />
       <div className="relative px-6 pb-24 pt-20 lg:hidden">
@@ -409,10 +411,10 @@ const Projects = () => {
         <MobileWorkList />
       </div>
 
-      {useDesk && (
+      {deskReady && useDesk && (
         <div
           ref={stickRef}
-          className="relative z-10 sticky flex max-lg:hidden flex-col"
+          className="relative z-10 sticky flex max-lg:hidden flex-col overflow-x-clip"
           style={{ top: NAV_OFFSET, height: `calc(100vh - ${NAV_OFFSET}px)` }}
           onPointerMove={(e) => {
             const rect = stickRef.current?.getBoundingClientRect();
@@ -464,10 +466,10 @@ const Projects = () => {
               transformPerspective: 1400,
             }}
           >
-            <div className="absolute inset-x-[3vw] top-1/2 h-[min(54vh,580px)] min-h-[400px] -translate-y-1/2 overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black shadow-[0_50px_80px_-30px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,.06)]">
+            <div className="absolute inset-x-[3vw] top-1/2 h-[min(54vh,580px)] min-h-[400px] -translate-y-1/2 overflow-x-clip overflow-y-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black shadow-[0_50px_80px_-30px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,.06)]">
               <DeskAtmosphere />
               <motion.div
-                className="relative h-full will-change-transform"
+                className="absolute inset-y-0 left-0 h-full will-change-transform"
                 style={{
                   width: `${(COUNT + 1) * PANEL_VW}vw`,
                   x: deskX,

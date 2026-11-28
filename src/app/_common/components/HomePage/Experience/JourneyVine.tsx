@@ -85,7 +85,7 @@ export default function JourneyVine({ stageCount, vineProgress }: JourneyVinePro
     >
       <svg
         viewBox={`0 0 ${JOURNEY_VIEWBOX.w} ${JOURNEY_VIEWBOX.h}`}
-        className="h-full w-full overflow-visible"
+        className="h-full w-full overflow-hidden"
         preserveAspectRatio="xMidYMid meet"
         aria-hidden
       >

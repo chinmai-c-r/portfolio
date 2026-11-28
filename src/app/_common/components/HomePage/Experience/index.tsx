@@ -7,7 +7,7 @@ import {
   useTransform,
 } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { experiences } from "./utils";
 import JourneyVine from "./JourneyVine";
 
@@ -25,14 +25,16 @@ const periodLabel = (period: string, type: string) => `${period} · ${type}`;
 
 const ExperienceSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [deskMode, setDeskMode] = useState(true);
+  const [deskMode, setDeskMode] = useState(false);
+  const [deskReady, setDeskReady] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setDeskMode(mq.matches && !reduce.matches);
     sync();
+    setDeskReady(true);
     mq.addEventListener("change", sync);
     reduce.addEventListener("change", sync);
     return () => {
@@ -62,11 +64,13 @@ const ExperienceSection = () => {
     <section
       id="experience-section"
       ref={sectionRef}
-      className="relative isolate mb-16 border-t border-border/40 bg-gradient-to-b from-secondary/30 via-background to-secondary/20 lg:mb-24"
-      style={deskMode ? { height: `${SECTION_VH}vh` } : undefined}
+      className="relative isolate mb-16 overflow-x-clip border-t border-border/40 bg-gradient-to-b from-secondary/30 via-background to-secondary/20 lg:mb-24"
+      style={deskReady && deskMode ? { height: `${SECTION_VH}vh` } : undefined}
       aria-label="My journey"
     >
-      {deskMode ? (
+      {!deskReady ? (
+        <div className="max-lg:hidden" style={{ height: `calc(100vh - ${NAV_OFFSET}px)` }} aria-hidden />
+      ) : deskMode ? (
         <JourneyDesk activeIndex={activeIndex} active={active} trackX={trackX} vineProgress={vineProgress} trailProgress={trailProgress} />
       ) : (
         <MobileTimeline />
@@ -118,16 +122,16 @@ function JourneyDesk({
         </div>
       </header>
 
-      <div className="relative mt-2 w-full h-[min(calc(70vh+100px),calc(100vh-12.5rem+100px))] overflow-hidden rounded-2xl border border-border/50 bg-background/40 shadow-inner">
+      <div className="relative mt-2 w-full h-[min(calc(70vh+100px),calc(100vh-12.5rem+100px))] overflow-x-clip overflow-y-hidden rounded-2xl border border-border/50 bg-background/40 shadow-inner">
         <motion.div
-          className="relative z-0 flex w-full items-start will-change-transform"
+          className="absolute inset-y-0 left-0 z-0 flex items-start will-change-transform"
           style={{ width: `${COUNT * PANEL_VW}vw`, x: trackX }}
         >
           {timeline.map((exp, i) => (
             <JourneyPanel key={`${exp.company}-${exp.period}`} exp={exp} index={i} active={i === activeIndex} />
           ))}
         </motion.div>
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[230px]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[230px] overflow-hidden">
           <JourneyVine stageCount={COUNT} vineProgress={vineProgress} />
         </div>
       </div>

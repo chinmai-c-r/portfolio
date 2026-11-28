@@ -17,12 +17,12 @@ const base: Omit<Experience, "type">[] = [
     "role": "Software Development Engineer 2",
     "logo": "/images/logo/autodesk_logo.svg",
     "period": "Mar 2026 - Present",
-    "summary": "Full-stack engineering on publisher-facing platforms: NestJS and Next.js on AWS, with ownership from backend APIs through reports UI.",
+    "summary": "Full-stack engineering on publisher platforms: NestJS and Next.js on AWS, from backend APIs through reports UI.",
     "points": [
-      "Designed and delivered the publisher analytics platform, including backend design, REST APIs, Redis-backed caching, shared charting libraries, CSV export, and reports UI.",
-      "Developed a config-driven listing wizard that enables publishers to submit web, cloud, and MCP server products through a single scalable flow.",
-      "Improved Next.js application performance by re-architecting authentication flow and removing frontend bottlenecks, increasing the Lighthouse Performance Score from 50 to 90 and reducing LCP by 50% (3.0s → 1.5s).",
-      "Established load testing with BlazeMeter to establish a repeatable capacity baseline and identify performance bottlenecks."
+      "Designed and delivered the publisher analytics platform with REST APIs, Redis-backed caching, shared charting libraries, CSV export, and reports UI.",
+      "Developed a config-driven listing wizard enabling publishers to submit web, cloud, and MCP server products through a single scalable flow.",
+      "Re-architected authentication and removed frontend bottlenecks on Next.js, raising Lighthouse from 50 to 90 and cutting LCP by 50% (3.0s → 1.5s).",
+      "Established BlazeMeter load testing for repeatable capacity baselines and performance bottleneck detection."
     ]
   },
   {
@@ -48,6 +48,8 @@ const base: Omit<Experience, "type">[] = [
     "points": [
       "Greenhouse, Lever, and Ashby pipelines parsing ~1,000 resumes/min.",
       "Vector search over 1M+ profiles (~2ms); LangChain agents for scheduling (~30% less manual work).",
+      "Multi-agent sourcing, screening, and scheduling; led 4 engineers with product and design.",
+      "Next.js product UI (Tailwind, shadcn/ui); multi-tenant Postgres with RLS and clear API boundaries.",
     ]
   },
   {
@@ -68,11 +70,11 @@ const base: Omit<Experience, "type">[] = [
     "role": "Associate Software Engineer",
     "logo": "/images/logo/shopgro_logo.webp",
     "period": "Jul 2020 - Oct 2021",
-    "summary": "At Shopgro, a hyperlocal marketing platform, I developed and optimized store-specific websites with a strong focus on SEO, local search, and performance. This included building product cataloging sites, optimizing load times by 20%, and creating performance monitoring dashboards.",
+    "summary": "At Shopgro, a hyperlocal marketing platform, I developed store-specific websites focused on SEO, local search, and performance—catalog sites, faster load times, and monitoring dashboards.",
     "points": [
-      "Developed store-specific product cataloging sites, focusing on marketing and SEO, including local search optimization, geo-targeting, and optimization for search engine crawlers to index large numbers of webpages.",
-      "Optimized applications for smooth user interactions and fast load times, significantly improving performance, reduced average page load time by 20%.",
-      "Built dashboards using Retool for monitoring key metrics, providing valuable insights into website performance and user behavior."
+      "Developed store-specific product cataloging sites with marketing and SEO, including local search, geo-targeting, and crawler-friendly structure for large page counts.",
+      "Optimized applications for smooth interactions and fast load times, reducing average page load time by 20%.",
+      "Built Retool dashboards for key metrics and insights into website performance and user behavior.",
     ]
   },
   {
@@ -82,8 +84,10 @@ const base: Omit<Experience, "type">[] = [
     "period": "Jan 2020 - Jun 2020",
     "summary": null,
     "points": [
-      "Collaborated effectively with the development and design teams on the development of cataloging and search features, targeting both web and mobile platforms.",
-      "Developed responsive and user-friendly React components and pages for product details page, contributing to their maintenance and bug fixes."
+      "Collaborated with development and design on cataloging and search features for web and mobile.",
+      "Built responsive React components and product-detail pages; handled maintenance and bug fixes.",
+      "Wired REST APIs into catalog views for product and store data.",
+      "Added tests and fixed regressions in search and listing flows before releases.",
     ]
   }
 ];
