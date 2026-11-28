@@ -16,7 +16,7 @@ import AutodeskMarketplacePreview from "./AutodeskMarketplacePreview";
 import { projects, type Project } from "./utils";
 
 const CODE_RAIN = [
-  "git commit -m \"publisher wizard ship\"",
+  'git commit -m "publisher wizard ship"',
   "pnpm test -- --coverage",
   "await redis.set(cacheKey, metrics, 'EX', 300);",
   "export const listingSchema = z.object({ ... });",
@@ -25,7 +25,10 @@ const CODE_RAIN = [
 ];
 
 const WorkSectionBackdrop = () => (
-  <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+  <div
+    className="pointer-events-none absolute inset-0 overflow-hidden"
+    aria-hidden
+  >
     <ParticleField className="opacity-40" />
     <div
       className="absolute inset-0 opacity-[0.35]"
@@ -47,8 +50,15 @@ const WorkSectionBackdrop = () => (
           left: `${6 + (i % 3) * 28}%`,
           top: `${12 + i * 14}%`,
         }}
-        animate={{ opacity: [0.12, 0.28, 0.12], x: [0, i % 2 === 0 ? 8 : -8, 0] }}
-        transition={{ duration: 5 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}
+        animate={{
+          opacity: [0.12, 0.28, 0.12],
+          x: [0, i % 2 === 0 ? 8 : -8, 0],
+        }}
+        transition={{
+          duration: 5 + i * 0.4,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
       >
         {line}
       </motion.p>
@@ -62,7 +72,10 @@ const WorkSectionBackdrop = () => (
 );
 
 const DeskAtmosphere = () => (
-  <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]" aria-hidden>
+  <div
+    className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]"
+    aria-hidden
+  >
     <div
       className="absolute inset-0 opacity-40"
       style={{
@@ -176,21 +189,32 @@ const WorkPanel = ({
           />
           <div className="flex justify-between font-mono text-xs uppercase tracking-widest text-primary">
             <span>Project {pad(index + 1)}</span>
-            <span className="text-muted-foreground">{project.technologies[0]}</span>
+            <span className="text-muted-foreground">
+              {project.technologies[0]}
+            </span>
           </div>
           <h3 className="mt-3 text-2xl font-bold tracking-tight text-foreground md:text-3xl lg:text-[clamp(1.5rem,4.2vh,2.75rem)]">
             {project.name}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            {project.summary}
+          </p>
           <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm max-lg:hidden">
-            <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">What</dt>
+            <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              What
+            </dt>
             <dd>{project.kind}</dd>
-            <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Stack</dt>
+            <dt className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              Stack
+            </dt>
             <dd>{project.technologies.slice(0, 4).join(" · ")}</dd>
           </dl>
           <div className="mt-4 flex flex-wrap gap-2 pb-1 max-lg:hidden">
             {project.technologies.map((t) => (
-              <span key={t} className="rounded-full border border-border px-2.5 py-1 text-xs">
+              <span
+                key={t}
+                className="rounded-full border border-border px-2.5 py-1 text-xs"
+              >
                 {t}
               </span>
             ))}
@@ -226,7 +250,9 @@ const WorkPanel = ({
             </div>
             <div
               className={`relative min-h-0 flex-1 ${
-                project.preview === "autodesk-marketplace" ? "bg-zinc-100" : "bg-zinc-950"
+                project.preview === "autodesk-marketplace"
+                  ? "bg-zinc-100"
+                  : "bg-zinc-950"
               }`}
             >
               <ProjectViewport project={project} interactive={active} />
@@ -253,14 +279,23 @@ const MobileWorkList = () => (
         <article className="overflow-hidden rounded-2xl border bg-secondary/50">
           <div
             className={`relative aspect-[16/10] overflow-hidden ${
-              p.preview === "autodesk-marketplace" ? "bg-zinc-100" : "bg-zinc-900"
+              p.preview === "autodesk-marketplace"
+                ? "bg-zinc-100"
+                : "bg-zinc-900"
             }`}
           >
             {p.preview === "autodesk-marketplace" ? (
-              <AutodeskMarketplacePreview interactive className="h-full w-full" />
+              <AutodeskMarketplacePreview
+                interactive
+                className="h-full w-full"
+              />
             ) : (
               /* eslint-disable-next-line @next/next/no-img-element */
-              <img src={p.images[0]} alt="" className="h-full w-full object-cover object-top" />
+              <img
+                src={p.images[0]}
+                alt=""
+                className="h-full w-full object-cover object-top"
+              />
             )}
           </div>
           <div className="space-y-3 p-6">
@@ -271,7 +306,10 @@ const MobileWorkList = () => (
             <p className="text-sm text-muted-foreground">{p.summary}</p>
             <div className="flex flex-wrap gap-2">
               {p.technologies.map((t) => (
-                <span key={t} className="rounded-full bg-primary/10 px-2.5 py-1 text-xs text-primary">
+                <span
+                  key={t}
+                  className="rounded-full bg-primary/10 px-2.5 py-1 text-xs text-primary"
+                >
                   {t}
                 </span>
               ))}
@@ -394,13 +432,15 @@ const Projects = () => {
                 Selected <span className="text-primary">work</span>
               </h2>
               <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                <span className="text-primary">✦</span> {COUNT} handpicked builds · not the full archive
+                <span className="text-primary">✦</span> {COUNT} handpicked
+                builds · not the full archive
               </p>
             </div>
             <div className="hidden min-w-0 flex-1 flex-col gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground md:flex">
               <div className="flex min-w-0 items-baseline justify-end gap-4">
                 <span className="shrink-0 tabular-nums">
-                  <b className="text-foreground">{pad(activeIndex + 1)}</b> / {pad(COUNT)}
+                  <b className="text-foreground">{pad(activeIndex + 1)}</b> /{" "}
+                  {pad(COUNT)}
                 </span>
                 <span className="min-w-0 text-balance text-right text-foreground lg:whitespace-nowrap">
                   {activeProject.name}
@@ -425,46 +465,53 @@ const Projects = () => {
             }}
           >
             <div className="absolute inset-x-[3vw] top-1/2 h-[min(54vh,580px)] min-h-[400px] -translate-y-1/2 overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black shadow-[0_50px_80px_-30px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,.06)]">
-                <DeskAtmosphere />
-                <motion.div
-                  className="relative h-full will-change-transform"
-                  style={{
-                    width: `${(COUNT + 1) * PANEL_VW}vw`,
-                    x: deskX,
-                  }}
+              <DeskAtmosphere />
+              <motion.div
+                className="relative h-full will-change-transform"
+                style={{
+                  width: `${(COUNT + 1) * PANEL_VW}vw`,
+                  x: deskX,
+                }}
+              >
+                {projects.map((p, i) => (
+                  <WorkPanel
+                    key={p.name}
+                    project={p}
+                    index={i}
+                    active={i === activeIndex}
+                  />
+                ))}
+                <article
+                  className="absolute inset-y-0 flex w-[92vw] items-center justify-center px-[4vw] text-center text-primary-foreground"
+                  style={{ left: `${COUNT * PANEL_VW}vw` }}
                 >
-                  {projects.map((p, i) => (
-                    <WorkPanel key={p.name} project={p} index={i} active={i === activeIndex} />
-                  ))}
-                  <article
-                    className="absolute inset-y-0 flex w-[92vw] items-center justify-center px-[4vw] text-center text-primary-foreground"
-                    style={{ left: `${COUNT * PANEL_VW}vw` }}
-                  >
-                    <div className="max-w-md space-y-4 rounded-2xl border border-white/10 bg-zinc-900/80 p-10 backdrop-blur-sm">
-                      <p className="font-mono text-xs uppercase tracking-widest text-white/60">Highlight reel</p>
-                      <h3 className="text-4xl font-bold">
-                        Want the <span className="text-primary">full story?</span>
-                      </h3>
-                      <p className="text-sm leading-relaxed text-white/75">
-                        These are favourites from client work, side products, and shipped apps—each with its own messy
-                        middle.
-                      </p>
-                      <Link
-                        href="#contact-section"
-                        className="inline-flex rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
-                      >
-                        Let&apos;s talk
-                      </Link>
-                    </div>
-                  </article>
-                </motion.div>
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-40 mix-blend-screen"
-                  style={{
-                    background:
-                      "linear-gradient(118deg,transparent 0 18%,hsl(var(--primary) / 0.08) 18% 30%,transparent 30%)",
-                  }}
-                />
+                  <div className="max-w-md space-y-4 rounded-2xl border border-white/10 bg-zinc-900/80 p-10 backdrop-blur-sm">
+                    <p className="font-mono text-xs uppercase tracking-widest text-white/60">
+                      Highlight reel
+                    </p>
+                    <h3 className="text-4xl font-bold">
+                      Want the <span className="text-primary">full story?</span>
+                    </h3>
+                    <p className="text-sm leading-relaxed text-white/75">
+                      These are favourites from client work, side products, and
+                      shipped apps—each with its own messy middle.
+                    </p>
+                    <Link
+                      href="#contact-section"
+                      className="inline-flex rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
+                    >
+                      Let&apos;s talk
+                    </Link>
+                  </div>
+                </article>
+              </motion.div>
+              <div
+                className="pointer-events-none absolute inset-0 opacity-40 mix-blend-screen"
+                style={{
+                  background:
+                    "linear-gradient(118deg,transparent 0 18%,hsl(var(--primary) / 0.08) 18% 30%,transparent 30%)",
+                }}
+              />
             </div>
           </motion.div>
 
@@ -473,7 +520,10 @@ const Projects = () => {
             style={{ opacity: scrollHintOpacity }}
           >
             Scroll to flip through
-            <motion.span animate={{ x: [0, 6, 0] }} transition={{ repeat: Infinity, duration: 1.6 }}>
+            <motion.span
+              animate={{ x: [0, 6, 0] }}
+              transition={{ repeat: Infinity, duration: 1.6 }}
+            >
               <ScrollArrow />
             </motion.span>
           </motion.p>

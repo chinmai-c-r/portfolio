@@ -90,11 +90,14 @@ const About = () => {
           </p>
           <h2 className="mt-4 text-[clamp(2.35rem,5.5vw,4rem)] font-bold leading-[1.02] tracking-tight">
             Startup speed,{" "}
-            <em className="font-serif text-[1.05em] text-primary not-italic">enterprise scale</em>
+            <em className="font-serif text-[1.05em] text-primary not-italic">
+              enterprise scale
+            </em>
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Not a manifesto—just how I show up day to day: stay curious, ship in small steps, design the
-            whole system, and care about what happens after merge.
+            Not a manifesto—just how I show up day to day: stay curious, ship in
+            small steps, design the whole system, and care about what happens
+            after merge.
           </p>
         </header>
 
@@ -105,7 +108,12 @@ const About = () => {
 
           <div className="max-lg:order-1">
             {principles.map((item, i) => (
-              <PrincipleRow key={item.id} item={item} index={i} onEnter={onEnter} />
+              <PrincipleRow
+                key={item.id}
+                item={item}
+                index={i}
+                onEnter={onEnter}
+              />
             ))}
           </div>
         </div>
@@ -117,12 +125,13 @@ const About = () => {
                 <p className="text-4xl font-extrabold tabular-nums tracking-tight text-primary">
                   <Counter to={m.to} suffix={m.suffix} />
                 </p>
-                <p className="mt-2 text-sm leading-snug text-muted-foreground">{m.label}</p>
+                <p className="mt-2 text-sm leading-snug text-muted-foreground">
+                  {m.label}
+                </p>
               </li>
             ))}
           </ul>
         </div>
-
       </div>
     </section>
   );
