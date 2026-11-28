@@ -9,8 +9,8 @@ import ScrambleText from "../fx/ScrambleText";
 import Typewriter from "../fx/Typewriter";
 
 const highlights = [
-  { value: "6+", label: "Years building" },
-  { value: "Full-stack", label: "Product engineer" },
+  { value: "6+", label: "Years shipping" },
+  { value: "APIs → UI", label: "Scalable full-stack" },
   { value: "Bengaluru", label: "Hybrid · India" },
 ];
 
@@ -119,10 +119,10 @@ const HeroSection = () => {
             I build{" "}
             <Typewriter
               words={[
-                "scalable systems.",
-                "AI-powered products.",
-                "delightful interfaces.",
-                "things that ship.",
+                "scalable backends.",
+                "reliable APIs.",
+                "data-heavy products.",
+                "frontends that scale.",
               ]}
             />
           </motion.h2>
@@ -133,8 +133,8 @@ const HeroSection = () => {
             transition={{ delay: 0.65, duration: 0.75 }}
             className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl lg:mx-0"
           >
-            Full-stack engineer across startups and enterprise—shipping polished UIs, reliable APIs,
-            and data-heavy systems that hold up after launch.
+            Full-stack across startups and enterprise—scalable APIs, caching, and data on AWS, with
+            the Next.js product layer designed in the same loop. Backend and frontend, built to grow.
           </motion.p>
 
           <motion.div

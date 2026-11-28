@@ -5,7 +5,7 @@ import { ThemeProvider } from "./_common/providers/theme-provider";
 export const metadata: Metadata = {
   title: "Chinmai C R | Software Development Engineer @ Autodesk",
   description:
-    "Chinmai C R: Software Development Engineer at Autodesk. Full-stack engineer with 6+ years of experience across startups and enterprise.",
+    "Chinmai C R: Software Development Engineer at Autodesk. Builds scalable backends, APIs, and frontends—from NestJS and AWS through Next.js products.",
 };
 
 export default function RootLayout({
