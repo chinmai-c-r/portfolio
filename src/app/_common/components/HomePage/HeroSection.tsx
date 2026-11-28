@@ -61,7 +61,7 @@ const HeroSection = () => {
           transition={{ delay: 0.3 }}
           className="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-muted-foreground"
         >
-          SDE 2 @ Autodesk · Bengaluru
+          Software Development Engineer · Autodesk · Bengaluru
         </motion.p>
 
         <h1 className="text-5xl font-extrabold md:text-7xl">

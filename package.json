@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "resume:pdf": "node scripts/generate-resume-pdf.mjs",
     "typegen": "npx supabase gen types typescript --project-id abcdefghijklmnopqrst --schema public > src/types/db/database.types.ts"
   },
   "dependencies": {

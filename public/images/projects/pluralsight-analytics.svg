@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Pluralsight Platform Analytics">
+  <defs>
+    <linearGradient id="ps-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1f2937" stroke-width="1" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#ps-bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+  <rect x="0" y="0" width="280" height="1000" fill="#0f172a"/>
+  <rect x="280" y="0" width="1" height="1000" fill="#1e293b"/>
+  <text x="36" y="64" font-family="ui-sans-serif,system-ui,sans-serif" font-size="22" font-weight="700" fill="#f8fafc">Pluralsight</text>
+  <rect x="28" y="88" width="224" height="28" rx="14" fill="#1e293b"/>
+  <text x="44" y="108" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#94a3b8">Platform Analytics</text>
+  <g fill="#1e293b">
+    <rect x="28" y="140" width="224" height="40" rx="10"/>
+    <rect x="28" y="192" width="224" height="40" rx="10" fill="#ec4899" fill-opacity=".18" stroke="#ec4899" stroke-opacity=".45"/>
+    <rect x="28" y="244" width="224" height="40" rx="10"/>
+    <rect x="28" y="296" width="224" height="40" rx="10"/>
+  </g>
+  <text x="44" y="166" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#cbd5e1">Overview</text>
+  <text x="44" y="218" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#f9a8d4">Skills analytics</text>
+  <text x="44" y="270" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#cbd5e1">Team usage</text>
+  <text x="44" y="322" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#cbd5e1">Exports</text>
+  <rect x="312" y="28" width="1268" height="64" rx="16" fill="#1e293b"/>
+  <text x="336" y="70" font-family="ui-sans-serif,system-ui,sans-serif" font-size="24" font-weight="600" fill="#f1f5f9">Learning progress · Enterprise</text>
+  <rect x="1320" y="44" width="120" height="32" rx="16" fill="#0f172a" stroke="#334155"/>
+  <text x="1340" y="66" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#94a3b8">Last 90d</text>
+  <rect x="1460" y="44" width="96" height="32" rx="16" fill="#ec4899"/>
+  <text x="1484" y="66" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="600" fill="#fff">Export</text>
+  <g>
+    <rect x="312" y="112" width="396" height="148" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="336" y="152" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#94a3b8">Session events ingested</text>
+    <text x="336" y="208" font-family="ui-sans-serif,system-ui,sans-serif" font-size="44" font-weight="700" fill="#38bdf8">5.2B+</text>
+    <text x="336" y="236" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#64748b">Kafka · SQS batching</text>
+    <rect x="728" y="112" width="396" height="148" rx="16" fill="#1e293b" stroke="#334155"/>
+    <text x="752" y="152" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#94a3b8">Active learners</text>
+    <text x="752" y="208" font-family="ui-sans-serif,system-ui,sans-serif" font-size="44" font-weight="700" fill="#4ade80">18,420</text>
+    <text x="752" y="236" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#64748b">+12% vs prior quarter</text>
+    <rect x="1144" y="112" width="436" height="148" rx="16" fill="#1e293b" stroke="#334155"/>
+    <text x="1168" y="152" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#94a3b8">Median Skill IQ lift</text>
+    <polyline points="1168,220 1220,190 1272,200 1324,165 1376,175 1428,140 1480,155 1532,125" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <rect x="312" y="280" width="848" height="692" rx="18" fill="#1e293b" stroke="#334155"/>
+  <text x="336" y="324" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">Learner detail</text>
+  <rect x="336" y="348" width="800" height="56" rx="12" fill="#0f172a" stroke="#1f2937"/>
+  <circle cx="368" cy="376" r="18" fill="#475569"/>
+  <text x="398" y="382" font-family="ui-sans-serif,system-ui,sans-serif" font-size="15" font-weight="600" fill="#f8fafc">Jordan Lee</text>
+  <text x="520" y="382" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#94a3b8">· AWS · Advanced path</text>
+  <rect x="1040" y="360" width="72" height="28" rx="14" fill="#22c55e" fill-opacity=".2"/>
+  <text x="1056" y="380" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="#4ade80">On track</text>
+  <g>
+    <rect x="336" y="424" width="248" height="120" rx="12" fill="#0f172a"/>
+    <text x="356" y="456" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#94a3b8">Video hours</text>
+    <text x="356" y="500" font-family="ui-sans-serif,system-ui,sans-serif" font-size="36" font-weight="700" fill="#38bdf8">142h</text>
+    <rect x="608" y="424" width="248" height="120" rx="12" fill="#0f172a"/>
+    <text x="628" y="456" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#94a3b8">Skill IQ</text>
+    <text x="628" y="500" font-family="ui-sans-serif,system-ui,sans-serif" font-size="36" font-weight="700" fill="#4ade80">Expert</text>
+    <rect x="880" y="424" width="256" height="120" rx="12" fill="#0f172a"/>
+    <text x="900" y="456" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#94a3b8">Path completion</text>
+    <text x="900" y="500" font-family="ui-sans-serif,system-ui,sans-serif" font-size="36" font-weight="700" fill="#fbbf24">92%</text>
+  </g>
+  <rect x="336" y="564" width="800" height="384" rx="12" fill="#0f172a"/>
+  <text x="356" y="600" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#94a3b8">Weekly activity</text>
+  <g fill="#3b82f6">
+    <rect x="380" y="720" width="48" height="160" rx="6" opacity=".5"/>
+    <rect x="450" y="680" width="48" height="200" rx="6" opacity=".65"/>
+    <rect x="520" y="700" width="48" height="180" rx="6" opacity=".55"/>
+    <rect x="590" y="640" width="48" height="240" rx="6"/>
+    <rect x="660" y="660" width="48" height="220" rx="6" opacity=".9"/>
+    <rect x="730" y="620" width="48" height="260" rx="6"/>
+    <rect x="800" y="680" width="48" height="200" rx="6" opacity=".7"/>
+    <rect x="870" y="700" width="48" height="180" rx="6" opacity=".6"/>
+  </g>
+  <rect x="1184" y="280" width="396" height="692" rx="18" fill="#1e293b" stroke="#334155"/>
+  <text x="1208" y="324" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">Team breakdown</text>
+  <g>
+    <rect x="1208" y="352" width="340" height="44" rx="10" fill="#0f172a"/>
+    <text x="1224" y="380" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#e2e8f0">Platform eng</text>
+    <rect x="1496" y="366" width="36" height="16" rx="8" fill="#ec4899"/>
+    <rect x="1208" y="408" width="340" height="44" rx="10" fill="#0f172a"/>
+    <text x="1224" y="436" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#e2e8f0">Security</text>
+    <rect x="1456" y="422" width="76" height="16" rx="8" fill="#ec4899" opacity=".75"/>
+    <rect x="1208" y="464" width="340" height="44" rx="10" fill="#0f172a"/>
+    <text x="1224" y="492" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#e2e8f0">Cloud</text>
+    <rect x="1416" y="478" width="116" height="16" rx="8" fill="#ec4899"/>
+    <rect x="1208" y="520" width="340" height="44" rx="10" fill="#0f172a"/>
+    <text x="1224" y="548" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#e2e8f0">Data</text>
+    <rect x="1476" y="534" width="56" height="16" rx="8" fill="#ec4899" opacity=".65"/>
+  </g>
+  <text x="1208" y="620" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#64748b">React Query · cached views · 90% test coverage</text>
+</svg>

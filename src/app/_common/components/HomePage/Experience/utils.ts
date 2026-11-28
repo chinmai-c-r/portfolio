@@ -14,7 +14,7 @@ const services = ["Figmatic"];
 const base: Omit<Experience, "type">[] = [
   {
     "company": "Autodesk",
-    "role": "Software Development Engineer 2 (SDE 2)",
+    "role": "Software Development Engineer 2",
     "logo": "/images/logo/autodesk_logo.svg",
     "period": "Mar 2026 - Present",
     "summary": "Full-stack engineering on publisher-facing platforms: NestJS and Next.js on AWS, with ownership from backend APIs through reports UI.",
@@ -43,14 +43,11 @@ const base: Omit<Experience, "type">[] = [
     "role": "Founding / Fullstack Engineer",
     "logo": "/images/logo/aglint_hq_logo.jpeg",
     "period": "Feb 2023 - Feb 2025",
-    "summary": "Led the development and deployment of a multi-agent system to automate key recruiting workflows (proactive sourcing, screening, and scheduling) and manage multi-agent inboxes. Managed a team of 4 developers and collaborated with product and design teams to deliver solutions that improved recruiter efficiency by 30% and streamlined team communication.",
+    "summary":
+      "Founding engineer on an AI recruiting platform—Next.js product surface, ATS integrations, and agent-assisted scheduling.",
     "points": [
-      "Built a modern, responsive frontend using Next.js, Tailwind CSS, and ShadCN to create an intuitive and accessible UI, enhancing user experience and engagement.",
-      "Developed highly scalable API integrations for major Applicant Tracking Systems (ATS) (Greenhouse, Lever, Ashby), processing, parsing, and ranking 1,000 resumes per minute while effectively managing rate limits.",
-      "Implemented vector search for over 1 million candidate profiles, achieving a search result latency of 2ms for both standard searches and type-ahead functionality.",
-      "Developed a PostgreSQL (Supabase) database schema optimized for multi-tenancy, implementing fine-grained access control using ACLs and row-level security.",
-      "Developed schedule recommendation APIs for interview scheduling, analyzing candidate and interviewer availability across multiple time zones. These APIs efficiently distilled hundreds of thousands of potential schedules down to the top 10 recommendations.",
-      "Built AI agents using the LangChain framework and Python FastAPI that reduced manual scheduling tasks by 30% through efficient handling of dynamic user inputs, contextual queries, and automated decision-making."
+      "Greenhouse, Lever, and Ashby pipelines parsing ~1,000 resumes/min.",
+      "Vector search over 1M+ profiles (~2ms); LangChain agents for scheduling (~30% less manual work).",
     ]
   },
   {

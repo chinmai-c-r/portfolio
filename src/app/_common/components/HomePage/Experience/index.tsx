@@ -1,124 +1,238 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { Reveal, SectionTitle } from "../../fx/Reveal";
+import { useEffect, useRef, useState } from "react";
 import { experiences } from "./utils";
+import JourneyVine from "./JourneyVine";
+
+const NAV_OFFSET = 72;
+/** Oldest role on the left → present on the right */
+const timeline = [...experiences].reverse();
+const COUNT = timeline.length;
+const PANEL_VW = 88;
+const PAN_START = 0.1;
+const PAN_END = 0.9;
+const SECTION_VH = Math.round((COUNT + 0.55) * 82);
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const periodLabel = (period: string, type: string) => `${period} · ${type}`;
 
 const ExperienceSection = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState<number | null>(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+  const sectionRef = useRef<HTMLElement>(null);
+  const [deskMode, setDeskMode] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setDeskMode(mq.matches && !reduce.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    reduce.addEventListener("change", sync);
+    return () => {
+      mq.removeEventListener("change", sync);
+      reduce.removeEventListener("change", sync);
+    };
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+
+  const lastPan = ((COUNT - 1) / COUNT) * 100;
+  const trackX = useTransform(scrollYProgress, [PAN_START, PAN_END], ["0%", `-${lastPan}%`]);
+  const vineProgress = useTransform(scrollYProgress, [PAN_START, PAN_END], [0, 1.06]);
+  const trailProgress = useTransform(scrollYProgress, [PAN_START, PAN_END], [0, 1]);
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const u = Math.max(0, Math.min(1, (v - PAN_START) / (PAN_END - PAN_START)));
+    setActiveIndex(Math.min(COUNT - 1, Math.round(u * (COUNT - 1))));
+  });
+
+  const active = timeline[activeIndex];
 
   return (
-    <section id="experience-section" className="bg-secondary/50 px-6 py-24">
-      <div className="mx-auto max-w-4xl">
-        <SectionTitle lead="My" accent="Journey" />
-        <div ref={ref} className="relative pl-10 md:pl-14">
-          <div className="absolute bottom-0 left-3 top-0 w-0.5 bg-border md:left-5" />
-          <motion.div
-            className="absolute bottom-0 left-3 top-0 w-0.5 origin-top bg-primary shadow-[0_0_12px_hsl(var(--primary))] md:left-5"
-            style={{ scaleY }}
-          />
-          <div className="space-y-8">
-            {experiences.map((exp, i) => {
-              const expandable = exp.points.length > 0;
-              const isOpen = open === i;
-              return (
-                <Reveal key={i} x={60} y={0}>
-                  <div className="relative">
-                    <motion.span
-                      className="absolute -left-[34px] top-7 h-4 w-4 rounded-full border-4 border-background bg-primary md:-left-[46px]"
-                      whileInView={{ scale: [0, 1.6, 1] }}
-                      viewport={{ once: true }}
-                    />
-                    <motion.div
-                      whileHover={{ x: 6 }}
-                      className={`rounded-xl border bg-background p-6 transition-shadow ${
-                        isOpen ? "shadow-[0_0_30px_-8px_hsl(var(--primary))]" : ""
-                      }`}
-                    >
-                      <div
-                        data-cursor
-                        className={`flex items-center justify-between gap-4 ${expandable ? "cursor-pointer" : ""}`}
-                        onClick={() => expandable && setOpen(isOpen ? null : i)}
-                      >
-                        <div className="flex items-center gap-4">
-                          {exp.logo ? (
-                            <Image
-                              src={exp.logo}
-                              alt=""
-                              width={44}
-                              height={44}
-                              unoptimized={exp.logo.endsWith(".svg")}
-                              className={`rounded-lg ${exp.logo.endsWith(".svg") ? "bg-white p-1.5" : ""}`}
-                            />
-                          ) : (
-                            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-xl font-black text-primary-foreground">
-                              {exp.company[0]}
-                            </span>
-                          )}
-                          <div>
-                            <h3 className="text-xl font-semibold text-primary md:text-2xl">
-                              {exp.company}
-                              <span className="ml-3 rounded-full border px-2 py-0.5 align-middle text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                                {exp.type}
-                              </span>
-                            </h3>
-                            <p>{exp.role}</p>
-                            <p className="text-sm text-muted-foreground">{exp.period}</p>
-                          </div>
-                        </div>
-                        {expandable && (
-                          <motion.span animate={{ rotate: isOpen ? 180 : 0 }} className="text-primary">
-                            ▼
-                          </motion.span>
-                        )}
-                      </div>
-                      {exp.summary && !expandable && (
-                        <p className="mt-4 font-light text-muted-foreground">{exp.summary}</p>
-                      )}
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.35 }}
-                            className="overflow-hidden"
-                          >
-                            <div className="mt-4 space-y-4 font-light">
-                              {exp.summary && <p>{exp.summary}</p>}
-                              <ul className="space-y-3">
-                                {exp.points.map((p, j) => (
-                                  <motion.li
-                                    key={j}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: 0.1 + j * 0.07 }}
-                                    className="flex items-start gap-3"
-                                  >
-                                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
-                                    {p}
-                                  </motion.li>
-                                ))}
-                              </ul>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </motion.div>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+    <section
+      id="experience-section"
+      ref={sectionRef}
+      className="relative isolate mb-16 border-t border-border/40 bg-gradient-to-b from-secondary/30 via-background to-secondary/20 lg:mb-24"
+      style={deskMode ? { height: `${SECTION_VH}vh` } : undefined}
+      aria-label="My journey"
+    >
+      {deskMode ? (
+        <JourneyDesk activeIndex={activeIndex} active={active} trackX={trackX} vineProgress={vineProgress} trailProgress={trailProgress} />
+      ) : (
+        <MobileTimeline />
+      )}
     </section>
   );
 };
+
+function JourneyDesk({
+  activeIndex,
+  active,
+  trackX,
+  vineProgress,
+  trailProgress,
+}: {
+  activeIndex: number;
+  active: (typeof timeline)[number];
+  trackX: ReturnType<typeof useTransform<string, string>>;
+  vineProgress: ReturnType<typeof useTransform<number, number>>;
+  trailProgress: ReturnType<typeof useTransform<number, number>>;
+}) {
+  return (
+    <div
+      className="sticky flex max-h-[calc(100vh-4.5rem)] min-h-0 max-lg:hidden flex-col overflow-hidden px-[4vw] pt-8 pb-3 lg:pt-12"
+      style={{ top: NAV_OFFSET, height: `calc(100vh - ${NAV_OFFSET}px)` }}
+    >
+      <header className="flex shrink-0 flex-wrap items-end justify-between gap-3 pb-2">
+        <div>
+          <h2 className="text-[clamp(1.85rem,4vw,3rem)] font-bold leading-none tracking-tight">
+            My <em className="text-primary not-italic">Journey</em>
+          </h2>
+          <p className="mt-1 font-serif text-base italic text-primary md:text-lg">
+            no straight roots, just branching out
+          </p>
+        </div>
+        <div className="min-w-0 flex-1 font-mono text-xs uppercase tracking-widest text-muted-foreground md:max-w-md">
+          <div className="flex items-baseline justify-end gap-3">
+            <span className="shrink-0 tabular-nums">
+              <b className="text-foreground">{pad(activeIndex + 1)}</b> / {pad(COUNT)}
+            </span>
+            <span className="truncate text-right text-foreground">{active.company}</span>
+          </div>
+          <span className="mt-2 block h-1 w-full overflow-hidden rounded-full bg-border">
+            <motion.span
+              className="block h-full origin-left rounded-full bg-primary"
+              style={{ scaleX: trailProgress }}
+            />
+          </span>
+        </div>
+      </header>
+
+      <div className="relative mt-2 w-full h-[min(calc(70vh+100px),calc(100vh-12.5rem+100px))] overflow-hidden rounded-2xl border border-border/50 bg-background/40 shadow-inner">
+        <motion.div
+          className="relative z-0 flex w-full items-start will-change-transform"
+          style={{ width: `${COUNT * PANEL_VW}vw`, x: trackX }}
+        >
+          {timeline.map((exp, i) => (
+            <JourneyPanel key={`${exp.company}-${exp.period}`} exp={exp} index={i} active={i === activeIndex} />
+          ))}
+        </motion.div>
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[230px]">
+          <JourneyVine stageCount={COUNT} vineProgress={vineProgress} />
+        </div>
+      </div>
+
+      <p className="mt-3 shrink-0 text-right font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        Scroll → travel the path
+      </p>
+    </div>
+  );
+}
+
+function JourneyPanel({
+  exp,
+  index,
+  active,
+  layout = "desk",
+}: {
+  exp: (typeof timeline)[number];
+  index: number;
+  active: boolean;
+  layout?: "desk" | "stack";
+}) {
+  const isPresent = index === COUNT - 1;
+  const wrapClass =
+    layout === "desk"
+      ? "flex w-[88vw] shrink-0 flex-col self-start px-[3vw] pb-2 pt-[calc(5.75rem+200px)]"
+      : "flex w-full flex-col";
+
+  return (
+    <article className={wrapClass} aria-label={`${exp.company}, ${exp.role}`}>
+      <motion.div
+        className={`flex w-full max-w-4xl flex-col rounded-xl border bg-card/95 p-5 shadow-sm backdrop-blur-sm md:p-6 ${
+          active ? "border-primary/40 shadow-[0_0_32px_-10px_hsl(var(--primary))]" : "border-border/60 opacity-90"
+        }`}
+        animate={{ scale: active ? 1 : 0.98 }}
+        transition={{ duration: 0.35 }}
+      >
+        <div className="flex shrink-0 items-start gap-4 border-b border-border/50 pb-4">
+          {exp.logo ? (
+            <Image
+              src={exp.logo}
+              alt=""
+              width={48}
+              height={48}
+              unoptimized={exp.logo.endsWith(".svg")}
+              className={`shrink-0 rounded-lg ${exp.logo.endsWith(".svg") ? "bg-white p-2" : ""}`}
+            />
+          ) : (
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary text-xl font-black text-primary-foreground">
+              {exp.company[0]}
+            </span>
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-primary">
+              {periodLabel(exp.period, exp.type)}
+            </p>
+            <h3 className="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
+              {isPresent ? (
+                <mark className="rounded-sm bg-primary/20 px-1 text-inherit">{exp.role}</mark>
+              ) : (
+                exp.role
+              )}
+            </h3>
+            <p className="text-base font-medium text-muted-foreground">{exp.company}</p>
+          </div>
+          <span className="font-mono text-2xl font-bold tabular-nums text-muted-foreground/30">{pad(index + 1)}</span>
+        </div>
+
+        <div className="mt-4 max-h-[min(calc(46vh+100px),calc(26rem+100px))] overflow-y-auto pr-1 [scrollbar-width:thin]">
+          {exp.summary ? (
+            <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{exp.summary}</p>
+          ) : null}
+          {exp.points.length > 0 ? (
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground md:text-[15px]">
+              {exp.points.map((point) => (
+                <li key={point.slice(0, 48)} className="flex items-start gap-3">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </motion.div>
+    </article>
+  );
+}
+
+function MobileTimeline() {
+  return (
+    <div className="px-6 py-16">
+      <h2 className="text-4xl font-bold md:text-5xl">
+        My <span className="text-primary">Journey</span>
+      </h2>
+      <p className="mt-2 font-serif text-lg italic text-primary">no straight roots, just branching out</p>
+      <ol className="mt-12 space-y-10 border-l-2 border-dashed border-primary/40 pl-6">
+        {timeline.map((exp, i) => (
+          <li key={`${exp.company}-${exp.period}`} className="relative">
+            <span className="absolute -left-[1.9rem] top-1 h-3 w-3 rounded-full bg-primary" aria-hidden />
+            <JourneyPanel exp={exp} index={i} active layout="stack" />
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
 export default ExperienceSection;

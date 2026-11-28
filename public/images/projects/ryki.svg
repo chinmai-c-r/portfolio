@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Ryki crypto portfolio">
+  <rect width="1600" height="1000" fill="#030712"/>
+  <rect x="80" y="40" width="1440" height="920" rx="48" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <rect x="120" y="80" width="1360" height="56" rx="12" fill="#111827"/>
+  <text x="144" y="116" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" font-weight="600" fill="#f9fafb">Ryki Portfolio</text>
+  <circle cx="1440" cy="108" r="8" fill="#22c55e"/>
+  <text x="120" y="200" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#94a3b8">Total balance</text>
+  <text x="120" y="268" font-family="ui-sans-serif,system-ui,sans-serif" font-size="52" font-weight="700" fill="#34d399">$24,580.42</text>
+  <text x="480" y="268" font-family="ui-sans-serif,system-ui,sans-serif" font-size="20" fill="#34d399">+4.2% 24h</text>
+  <rect x="120" y="300" width="1360" height="280" rx="20" fill="#111827" stroke="#1f2937"/>
+  <polyline points="160,500 240,420 320,460 400,360 480,400 560,320 640,340 720,280 800,300 880,260 960,280 1040,240 1120,260 1200,220 1280,240 1360,200 1440,220" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#38bdf8" stop-opacity=".25"/>
+    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+  </linearGradient>
+  <polygon points="160,500 160,560 1440,560 1440,220 1360,200 1280,240 1200,220 1120,260 1040,240 960,280 880,260 800,300 720,280 640,340 560,320 480,400 400,360 320,460 240,420 160,500" fill="url(#fill)"/>
+  <text x="120" y="628" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" font-weight="600" fill="#e5e7eb">Holdings</text>
+  <g>
+    <rect x="120" y="652" width="1360" height="72" rx="16" fill="#111827"/>
+    <circle cx="164" cy="688" r="20" fill="#f59e0b"/>
+    <text x="200" y="684" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#f3f4f6">Bitcoin</text>
+    <text x="200" y="708" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#9ca3af">BTC · 0.42</text>
+    <text x="1360" y="696" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#f9fafb">$12,412</text>
+    <rect x="120" y="740" width="1360" height="72" rx="16" fill="#111827"/>
+    <circle cx="164" cy="776" r="20" fill="#818cf8"/>
+    <text x="200" y="772" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#f3f4f6">Ethereum</text>
+    <text x="200" y="796" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#9ca3af">ETH · 4.1</text>
+    <text x="1360" y="784" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#f9fafb">$8,102</text>
+    <rect x="120" y="828" width="1360" height="72" rx="16" fill="#111827"/>
+    <circle cx="164" cy="864" r="20" fill="#22d3ee"/>
+    <text x="200" y="860" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#f3f4f6">Solana</text>
+    <text x="1360" y="872" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#f9fafb">$4,066</text>
+  </g>
+</svg>

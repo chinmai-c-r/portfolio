@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Drawkit illustration marketplace">
+  <rect width="1600" height="1000" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1600" height="80" fill="#fff" stroke="#e2e8f0"/>
+  <text x="40" y="52" font-family="ui-sans-serif,system-ui,sans-serif" font-size="28" font-weight="700" fill="#0f172a">Drawkit</text>
+  <rect x="420" y="24" width="480" height="40" rx="20" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="444" y="50" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#64748b">Search 2D &amp; 3D illustration packs…</text>
+  <rect x="1320" y="24" width="120" height="40" rx="20" fill="#0f172a"/>
+  <text x="1356" y="50" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#fff">Premium</text>
+  <rect x="1460" y="24" width="100" height="40" rx="20" fill="transparent" stroke="#cbd5e1"/>
+  <text x="1484" y="50" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#334155">Sign in</text>
+  <text x="40" y="128" font-family="ui-sans-serif,system-ui,sans-serif" font-size="22" font-weight="600" fill="#0f172a">Featured marketplace</text>
+  <g>
+    <rect x="40" y="152" width="360" height="400" rx="18" fill="#fff" stroke="#e2e8f0"/>
+    <rect x="64" y="176" width="312" height="220" rx="14" fill="#dbeafe"/>
+    <circle cx="140" cy="286" r="56" fill="#3b82f6" opacity=".35"/>
+    <rect x="200" y="240" width="120" height="14" rx="7" fill="#93c5fd"/>
+    <rect x="200" y="268" width="88" height="12" rx="6" fill="#bfdbfe"/>
+    <text x="64" y="432" font-family="ui-sans-serif,system-ui,sans-serif" font-size="17" font-weight="600" fill="#0f172a">Startup UI Kit</text>
+    <text x="64" y="460" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#64748b">240 vectors · 18 3D scenes</text>
+    <rect x="64" y="484" width="100" height="36" rx="18" fill="#eef2ff"/>
+    <text x="84" y="508" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#4338ca">$29/mo</text>
+    <rect x="420" y="152" width="360" height="400" rx="18" fill="#fff" stroke="#e2e8f0"/>
+    <rect x="444" y="176" width="312" height="220" rx="14" fill="#fce7f3"/>
+    <rect x="500" y="220" width="200" height="140" rx="10" fill="#f472b6" opacity=".45"/>
+    <text x="444" y="432" font-family="ui-sans-serif,system-ui,sans-serif" font-size="17" font-weight="600" fill="#0f172a">Marketing 3D</text>
+    <text x="444" y="460" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#64748b">Isometric scenes</text>
+    <rect x="800" y="152" width="360" height="400" rx="18" fill="#fff" stroke="#e2e8f0"/>
+    <rect x="824" y="176" width="312" height="220" rx="14" fill="#dcfce7"/>
+    <path d="M860 360 Q920 220 980 360" stroke="#22c55e" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <text x="824" y="432" font-family="ui-sans-serif,system-ui,sans-serif" font-size="17" font-weight="600" fill="#0f172a">Hand-drawn pack</text>
+    <rect x="1180" y="152" width="380" height="400" rx="18" fill="#0f172a"/>
+    <text x="1204" y="220" font-family="ui-sans-serif,system-ui,sans-serif" font-size="20" font-weight="600" fill="#fff">Stripe checkout</text>
+    <text x="1204" y="256" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#94a3b8">Supabase auth · Next.js SSR</text>
+    <rect x="1204" y="300" width="180" height="48" rx="24" fill="#fbbf24"/>
+    <text x="1248" y="332" font-family="ui-sans-serif,system-ui,sans-serif" font-size="15" font-weight="600" fill="#0f172a">Upgrade</text>
+  </g>
+  <rect x="40" y="580" width="1520" height="380" rx="18" fill="#fff" stroke="#e2e8f0"/>
+  <text x="64" y="628" font-family="ui-sans-serif,system-ui,sans-serif" font-size="18" font-weight="600" fill="#0f172a">Detail page · pack preview</text>
+  <rect x="64" y="652" width="720" height="280" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <g fill="#cbd5e1">
+    <rect x="96" y="684" width="180" height="120" rx="10" fill="#e0e7ff"/>
+    <rect x="296" y="684" width="180" height="120" rx="10" fill="#fce7f3"/>
+    <rect x="496" y="684" width="180" height="120" rx="10" fill="#dcfce7"/>
+    <rect x="96" y="824" width="580" height="12" rx="6"/>
+    <rect x="96" y="848" width="420" height="12" rx="6"/>
+  </g>
+  <rect x="816" y="652" width="720" height="280" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="840" y="720" font-family="ui-sans-serif,system-ui,sans-serif" font-size="15" fill="#334155">Includes commercial license</text>
+  <rect x="840" y="748" width="200" height="44" rx="22" fill="#0f172a"/>
+  <text x="888" y="776" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#fff">Add to cart</text>
+</svg>

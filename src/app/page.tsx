@@ -12,11 +12,13 @@ import { ThemeWrapper } from "./_common/components/Theme/ThemeWrapper";
 import Cursor from "./_common/components/fx/Cursor";
 import Konami from "./_common/components/fx/Konami";
 import ScrollProgress from "./_common/components/fx/ScrollProgress";
+import ResumeLink from "./_common/components/ResumeLink";
 
 export default function Home() {
   return (
     <ThemeWrapper className="bg-background text-foreground">
       <ScrollProgress />
+      <ResumeLink />
       <Cursor />
       <Konami />
       <Nav />

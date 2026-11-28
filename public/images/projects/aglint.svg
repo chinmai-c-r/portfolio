@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Aglint recruiting platform">
+  <defs>
+    <linearGradient id="ag-hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#faf5ff"/>
+  <rect x="0" y="0" width="1600" height="68" fill="#fff" stroke="#ede9fe"/>
+  <text x="40" y="44" font-family="ui-sans-serif,system-ui,sans-serif" font-size="24" font-weight="700" fill="#5b21b6">Aglint</text>
+  <text x="140" y="44" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#7c3aed">Recruiting · Outplacement</text>
+  <rect x="1280" y="18" width="140" height="32" rx="16" fill="#7c3aed"/>
+  <text x="1316" y="40" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#fff">New req</text>
+  <rect x="24" y="88" width="520" height="888" rx="18" fill="#fff" stroke="#e9d5ff"/>
+  <text x="48" y="132" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" font-weight="600" fill="#1e1b4b">Pipeline · ranked</text>
+  <g>
+    <rect x="48" y="156" width="472" height="88" rx="14" fill="#f5f3ff" stroke="#a78bfa"/>
+    <circle cx="84" cy="200" r="22" fill="#c4b5fd"/>
+    <text x="120" y="192" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" font-weight="600" fill="#1e1b4b">Alex Rivera</text>
+    <text x="120" y="216" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#6b7280">92% match · React · Senior</text>
+    <rect x="420" y="184" width="80" height="32" rx="16" fill="#7c3aed"/>
+    <text x="438" y="206" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#fff">Screen</text>
+    <rect x="48" y="260" width="472" height="88" rx="14" fill="#fff" stroke="#e5e7eb"/>
+    <circle cx="84" cy="304" r="22" fill="#ddd6fe"/>
+    <text x="120" y="296" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#1f2937">Sam Patel</text>
+    <text x="120" y="320" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#6b7280">88% · vector search 2ms</text>
+    <rect x="48" y="364" width="472" height="88" rx="14" fill="#fff" stroke="#e5e7eb"/>
+    <circle cx="84" cy="408" r="22" fill="#ddd6fe"/>
+    <text x="120" y="400" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#1f2937">Morgan Chen</text>
+    <text x="120" y="424" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#6b7280">ATS sync · Greenhouse</text>
+  </g>
+  <text x="48" y="520" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#7c3aed">1M+ profiles indexed</text>
+  <rect x="568" y="88" width="1008" height="420" rx="18" fill="url(#ag-hero)"/>
+  <text x="600" y="148" font-family="ui-sans-serif,system-ui,sans-serif" font-size="28" font-weight="600" fill="#fff">Multi-agent recruiting inbox</text>
+  <text x="600" y="184" font-family="ui-sans-serif,system-ui,sans-serif" font-size="15" fill="#ddd6fe">Sourcing · screening · scheduling · LangChain</text>
+  <rect x="600" y="220" width="440" height="72" rx="12" fill="rgba(255,255,255,.12)"/>
+  <text x="624" y="264" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#ede9fe">Top 10 interview slots across 6 time zones</text>
+  <rect x="600" y="312" width="200" height="44" rx="22" fill="#a78bfa"/>
+  <text x="644" y="340" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="600" fill="#1e1b4b">Auto-schedule</text>
+  <rect x="820" y="312" width="200" height="44" rx="22" fill="transparent" stroke="#c4b5fd"/>
+  <text x="856" y="340" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#ede9fe">Hand off</text>
+  <rect x="600" y="380" width="360" height="100" rx="12" fill="rgba(0,0,0,.2)"/>
+  <text x="624" y="416" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#c4b5fd">Agent</text>
+  <text x="624" y="448" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#f5f3ff">Parsed 1,000 resumes/min · ranked for req #4821</text>
+  <rect x="568" y="528" width="488" height="448" rx="18" fill="#fff" stroke="#e9d5ff"/>
+  <text x="592" y="572" font-family="ui-sans-serif,system-ui,sans-serif" font-size="17" font-weight="600" fill="#1e1b4b">ATS integrations</text>
+  <text x="592" y="612" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#4b5563">Greenhouse · Lever · Ashby</text>
+  <rect x="592" y="636" width="120" height="120" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <rect x="736" y="636" width="120" height="120" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <rect x="880" y="636" width="120" height="120" rx="16" fill="#f5f3ff" stroke="#c4b5fd"/>
+  <text x="592" y="800" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#6b7280">Supabase RLS · multi-tenant ACLs</text>
+  <rect x="1080" y="528" width="496" height="448" rx="18" fill="#fff" stroke="#e9d5ff"/>
+  <text x="1104" y="572" font-family="ui-sans-serif,system-ui,sans-serif" font-size="17" font-weight="600" fill="#1e1b4b">AI interview prep</text>
+  <rect x="1104" y="596" width="448" height="240" rx="14" fill="#f5f3ff"/>
+  <text x="1128" y="640" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#5b21b6">Mock interview · live feedback</text>
+  <rect x="1128" y="664" width="400" height="36" rx="10" fill="#fff" stroke="#ddd6fe"/>
+  <rect x="1128" y="716" width="320" height="36" rx="10" fill="#fff" stroke="#ddd6fe"/>
+  <text x="1104" y="900" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#6b7280">Next.js · FastAPI · Next.js product surface</text>
+</svg>

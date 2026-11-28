@@ -3,9 +3,9 @@ import "./globals.css";
 import { ThemeProvider } from "./_common/providers/theme-provider";
 
 export const metadata: Metadata = {
-  title: "Chinmai C R | SDE 2 @ Autodesk",
+  title: "Chinmai C R | Software Development Engineer @ Autodesk",
   description:
-    "Chinmai C R: SDE 2 at Autodesk. Full-stack engineer with 6+ years of experience across startups and enterprise.",
+    "Chinmai C R: Software Development Engineer at Autodesk. Full-stack engineer with 6+ years of experience across startups and enterprise.",
 };
 
 export default function RootLayout({

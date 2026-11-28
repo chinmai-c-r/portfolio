@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Autodesk Design and Make Marketplace search">
+  <defs>
+    <linearGradient id="page-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f4f5"/>
+      <stop offset="100%" stop-color="#e4e4e7"/>
+    </linearGradient>
+    <filter id="card-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity=".08"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#page-bg)"/>
+  <!-- Top nav -->
+  <rect x="0" y="0" width="1600" height="56" fill="#1c1917"/>
+  <text x="40" y="36" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" font-weight="800" fill="#fff">AUTODESK</text>
+  <text x="140" y="36" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#a8a29e">Design and Make Marketplace</text>
+  <text x="380" y="36" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#d6d3d1">By industry</text>
+  <text x="500" y="36" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#d6d3d1">By product</text>
+  <text x="620" y="36" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#d6d3d1">Publish</text>
+  <text x="1320" y="36" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#fafafa">Sign in</text>
+  <!-- Search band -->
+  <rect x="0" y="56" width="1600" height="88" fill="#fafafa" stroke="#e4e4e7"/>
+  <rect x="80" y="78" width="1440" height="44" rx="22" fill="#fff" stroke="#d4d4d8" stroke-width="2"/>
+  <circle cx="112" cy="100" r="10" stroke="#a1a1aa" stroke-width="2" fill="none"/>
+  <text x="132" y="106" font-family="ui-sans-serif,system-ui,sans-serif" font-size="15" fill="#71717a">Search for apps, AI tools, and publishers</text>
+  <!-- Sidebar filters -->
+  <rect x="48" y="168" width="280" height="800" rx="12" fill="#fff" stroke="#e4e4e7"/>
+  <rect x="72" y="192" width="140" height="32" rx="16" fill="#f4f4f5" stroke="#e4e4e7"/>
+  <text x="92" y="213" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#52525b">Hide filters (0)</text>
+  <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#52525b">
+    <rect x="72" y="248" width="232" height="40" rx="8" fill="#fafafa" stroke="#e4e4e7"/>
+    <text x="88" y="274">Industry</text>
+    <text x="276" y="274" fill="#a1a1aa">▾</text>
+    <rect x="72" y="300" width="232" height="40" rx="8" fill="#fafafa" stroke="#e4e4e7"/>
+    <text x="88" y="326">Autodesk product</text>
+    <text x="276" y="326" fill="#a1a1aa">▾</text>
+    <rect x="72" y="352" width="232" height="40" rx="8" fill="#fafafa" stroke="#e4e4e7"/>
+    <text x="88" y="378">Solution type</text>
+    <text x="276" y="378" fill="#a1a1aa">▾</text>
+    <rect x="72" y="404" width="232" height="40" rx="8" fill="#fafafa" stroke="#e4e4e7"/>
+    <text x="88" y="430">Pricing model</text>
+    <text x="276" y="430" fill="#a1a1aa">▾</text>
+    <rect x="72" y="456" width="232" height="40" rx="8" fill="#fafafa" stroke="#e4e4e7"/>
+    <text x="88" y="482">OS compatibility</text>
+    <text x="276" y="482" fill="#a1a1aa">▾</text>
+  </g>
+  <!-- Results header -->
+  <text x="360" y="208" font-family="ui-sans-serif,system-ui,sans-serif" font-size="22" font-weight="600" fill="#18181b">Results</text>
+  <text x="1280" y="208" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" fill="#71717a">Sort by</text>
+  <rect x="1360" y="188" width="180" height="32" rx="8" fill="#fff" stroke="#e4e4e7"/>
+  <text x="1376" y="210" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#52525b">Most relevant ▾</text>
+  <!-- Product cards row 1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="360" y="232" width="380" height="360" rx="12" fill="#fff" stroke="#e4e4e7"/>
+    <rect x="384" y="256" width="56" height="56" rx="10" fill="#e0f2fe"/>
+    <text x="452" y="284" font-family="ui-sans-serif,system-ui,sans-serif" font-size="17" font-weight="600" fill="#18181b">Detail Library</text>
+    <text x="452" y="308" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#71717a">By Caddex</text>
+    <text x="384" y="348" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#18181b">Free</text>
+    <text x="384" y="378" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#52525b">AutoCAD blocks, Xrefs, PDF &amp; LISP library</text>
+    <text x="384" y="402" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#52525b">with version control and change detection.</text>
+    <rect x="384" y="428" width="64" height="24" rx="12" fill="#f4f4f5"/>
+    <text x="396" y="444" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10" fill="#52525b">Win 64</text>
+    <rect x="456" y="428" width="64" height="24" rx="12" fill="#f4f4f5"/>
+    <text x="468" y="444" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10" fill="#52525b">English</text>
+    <text x="384" y="480" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="#f59e0b">★★★★☆ (1)</text>
+    <rect x="384" y="532" width="332" height="40" rx="20" fill="#18181b"/>
+    <text x="488" y="558" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#fff">View details</text>
+    <rect x="760" y="232" width="380" height="360" rx="12" fill="#fff" stroke="#e4e4e7"/>
+    <rect x="784" y="256" width="56" height="56" rx="10" fill="#fef3c7"/>
+    <text x="852" y="284" font-family="ui-sans-serif,system-ui,sans-serif" font-size="17" font-weight="600" fill="#18181b">PSpotlight</text>
+    <text x="852" y="308" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#71717a">Pholio Productivity Apps</text>
+    <text x="784" y="348" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#18181b">Free</text>
+    <text x="784" y="382" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#52525b">Fast search &amp; navigation for AutoCAD sheet sets.</text>
+    <text x="784" y="480" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="#f59e0b">★★★★★ (2)</text>
+    <rect x="784" y="532" width="332" height="40" rx="20" fill="#18181b"/>
+    <text x="888" y="558" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#fff">View details</text>
+    <rect x="1160" y="232" width="380" height="360" rx="12" fill="#fff" stroke="#e4e4e7"/>
+    <rect x="1184" y="256" width="56" height="56" rx="10" fill="#dbeafe"/>
+    <text x="1252" y="284" font-family="ui-sans-serif,system-ui,sans-serif" font-size="17" font-weight="600" fill="#18181b">PFolders</text>
+    <text x="1252" y="308" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#71717a">Pholio Productivity Apps</text>
+    <text x="1184" y="348" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#18181b">Free</text>
+    <text x="1184" y="382" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#52525b">Create &amp; favorite project folder structures.</text>
+    <rect x="1184" y="532" width="332" height="40" rx="20" fill="#18181b"/>
+    <text x="1288" y="558" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="600" fill="#fff">View details</text>
+  </g>
+  <!-- Row 2 peek -->
+  <rect x="360" y="616" width="380" height="120" rx="12" fill="#fff" stroke="#e4e4e7" opacity=".9"/>
+  <text x="384" y="656" font-family="ui-sans-serif,system-ui,sans-serif" font-size="15" font-weight="600" fill="#18181b">Maestro</text>
+  <text x="384" y="680" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#71717a">Custom Revit ribbon · Dynamo</text>
+  <rect x="760" y="616" width="380" height="120" rx="12" fill="#fff" stroke="#0696D7" stroke-width="2"/>
+  <text x="784" y="648" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="700" fill="#0696D7">PUBLISHER WIZARD</text>
+  <text x="784" y="678" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#18181b">Listing flow you ship — NestJS · Next.js</text>
+  <rect x="1160" y="616" width="380" height="120" rx="12" fill="#fff" stroke="#e4e4e7" opacity=".9"/>
+  <text x="1184" y="656" font-family="ui-sans-serif,system-ui,sans-serif" font-size="15" font-weight="600" fill="#18181b">Clashtrix</text>
+  <text x="1184" y="680" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" fill="#71717a">Navisworks clash automation</text>
+  <!-- Assistant bubble hint -->
+  <rect x="1220" y="780" width="320" height="72" rx="12" fill="#fff" stroke="#e4e4e7" filter="url(#card-shadow)"/>
+  <text x="1240" y="808" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="#52525b">Marketplace assistant — find plugins &amp; MCP tools</text>
+  <text x="1240" y="830" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10" fill="#a1a1aa">Illustrative UI · not a live capture</text>
+</svg>

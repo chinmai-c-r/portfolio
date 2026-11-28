@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Cooler Power PC builder">
+  <rect width="1600" height="1000" fill="#09090b"/>
+  <rect x="0" y="0" width="1600" height="80" fill="#18181b" stroke="#27272a"/>
+  <text x="40" y="52" font-family="ui-sans-serif,system-ui,sans-serif" font-size="26" font-weight="700" fill="#fafafa">Cooler Power</text>
+  <text x="1320" y="52" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" fill="#a1a1aa">Cart · 2 items</text>
+  <rect x="40" y="112" width="760" height="848" rx="24" fill="#18181b" stroke="#3f3f46"/>
+  <text x="72" y="168" font-family="ui-sans-serif,system-ui,sans-serif" font-size="22" font-weight="600" fill="#fff">Build your rig</text>
+  <rect x="72" y="192" width="696" height="480" rx="18" fill="#27272a" stroke="#3f3f46"/>
+  <rect x="220" y="280" width="400" height="300" rx="12" fill="transparent" stroke="#60a5fa" stroke-width="3"/>
+  <rect x="260" y="320" width="120" height="180" rx="8" fill="#3b82f6" opacity=".2"/>
+  <rect x="420" y="340" width="160" height="120" rx="8" fill="#22d3ee" opacity=".15"/>
+  <text x="72" y="720" font-family="ui-sans-serif,system-ui,sans-serif" font-size="15" fill="#a1a1aa">GPU · RTX 5080 · Ryzen 9 · 32GB DDR5</text>
+  <text x="72" y="752" font-family="ui-sans-serif,system-ui,sans-serif" font-size="15" fill="#a1a1aa">NVMe 2TB · AIO cooling</text>
+  <rect x="840" y="112" width="720" height="848" rx="24" fill="#18181b" stroke="#27272a"/>
+  <text x="872" y="168" font-family="ui-sans-serif,system-ui,sans-serif" font-size="20" font-weight="600" fill="#e4e4e7">Order summary</text>
+  <text x="872" y="240" font-family="ui-sans-serif,system-ui,sans-serif" font-size="48" font-weight="700" fill="#fafafa">$2,849 CAD</text>
+  <rect x="872" y="280" width="656" height="56" rx="12" fill="#27272a"/>
+  <text x="896" y="316" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#d4d4d8">Custom loop · tempered glass</text>
+  <rect x="872" y="368" width="280" height="56" rx="28" fill="#fbbf24"/>
+  <text x="968" y="404" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16" font-weight="600" fill="#18181b">Checkout</text>
+  <text x="872" y="480" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#71717a">Headless Shopify · Next.js storefront</text>
+  <rect x="872" y="520" width="656" height="380" rx="16" fill="#27272a"/>
+  <text x="896" y="568" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#a1a1aa">Line items</text>
+  <rect x="896" y="592" width="600" height="48" rx="10" fill="#18181b"/>
+  <rect x="896" y="656" width="600" height="48" rx="10" fill="#18181b"/>
+  <rect x="896" y="720" width="600" height="48" rx="10" fill="#18181b"/>
+</svg>
