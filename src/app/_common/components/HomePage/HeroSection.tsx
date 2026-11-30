@@ -62,11 +62,11 @@ const HeroSection = () => {
             <div className="relative rounded-3xl border border-primary/30 bg-card/40 p-3 shadow-[0_20px_60px_-25px_hsl(var(--primary)/0.55)] backdrop-blur-md">
               <div className="relative h-[100px] w-[100px] overflow-hidden rounded-2xl ring-2 ring-primary/25 ring-offset-2 ring-offset-background">
                 <Image
-                  src="/images/photo.jpeg"
+                  src="/images/image.png"
                   alt="Chinmai C R"
                   width={100}
                   height={100}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-[center_30%]"
                   priority
                   unoptimized
                 />
