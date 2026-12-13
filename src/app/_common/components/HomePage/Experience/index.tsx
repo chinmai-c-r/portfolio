@@ -10,6 +10,7 @@ import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { experiences } from "./utils";
 import JourneyVine from "./JourneyVine";
+import ConstellationField from "../../fx/ConstellationField";
 
 const NAV_OFFSET = 72;
 /** Oldest role on the left → present on the right */
@@ -24,6 +25,33 @@ const SECTION_VH = Math.round((COUNT + 0.55) * 82);
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const periodLabel = (period: string, type: string) => `${period} · ${type}`;
+
+/** Sticky aurora + living constellation that stays on screen while the desk scrolls. */
+function JourneyBackdrop() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
+      <div className="sticky top-0 h-screen w-full overflow-hidden">
+        <motion.div
+          className="absolute -left-[10%] top-[5%] h-[34rem] w-[34rem] rounded-full bg-primary/25 blur-[130px]"
+          animate={{ x: [0, 180, -40, 0], y: [0, 120, 260, 0], scale: [1, 1.25, 0.9, 1] }}
+          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute -right-[8%] bottom-[0%] h-[30rem] w-[30rem] rounded-full bg-primary/20 blur-[140px]"
+          animate={{ x: [0, -200, 60, 0], y: [0, -160, -40, 0], scale: [1, 0.85, 1.2, 1] }}
+          transition={{ duration: 32, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute left-[40%] top-[30%] h-[22rem] w-[22rem] rounded-full bg-foreground/10 blur-[120px]"
+          animate={{ x: [0, 120, -120, 0], y: [0, -90, 90, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <ConstellationField className="opacity-80" />
+        <div className="absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_40%,hsl(var(--background)/0.75)_100%)]" />
+      </div>
+    </div>
+  );
+}
 
 const ExperienceSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -70,6 +98,7 @@ const ExperienceSection = () => {
       style={deskReady && deskMode ? { height: `${SECTION_VH}vh` } : undefined}
       aria-label="My journey"
     >
+      <JourneyBackdrop />
       {!deskReady ? (
         <div className="max-lg:hidden" style={{ height: `calc(100vh - ${NAV_OFFSET}px)` }} aria-hidden />
       ) : deskMode ? (

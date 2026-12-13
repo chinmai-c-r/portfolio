@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Counter from "../../fx/Counter";
+import WarpField from "../../fx/WarpField";
 import ThinkVisual from "./ThinkVisual";
 import { metrics, principles, type Principle } from "./principles";
 
@@ -99,7 +100,15 @@ const About = () => {
       className="relative border-t border-border/40 bg-gradient-to-b from-secondary/25 via-background to-background py-16 lg:py-20"
       aria-label="How I think"
     >
-      <div className="mx-auto max-w-6xl px-6 lg:px-[4vw]">
+      {/* warp-speed backdrop; overflow-clip (not hidden) keeps the sticky visual working */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 overflow-clip [mask-image:radial-gradient(ellipse_at_center,transparent_0%,black_75%)]"
+      >
+        <WarpField className="opacity-70" />
+        <div className="absolute left-1/2 top-1/2 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[140px]" />
+      </div>
+      <div className="relative mx-auto max-w-6xl px-6 lg:px-[4vw]">
         <header className="mb-10 max-w-3xl lg:mb-14">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
             The process, honestly

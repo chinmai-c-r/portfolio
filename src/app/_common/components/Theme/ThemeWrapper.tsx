@@ -15,7 +15,6 @@ export function ThemeWrapper({
 }: ThemeWrapperProps) {
   const baseMode = useThemeStore((s) => s.baseMode);
   const storeColor = useThemeStore((s) => s.baseColor);
-  const baseRadius = useThemeStore((s) => s.baseRadius);
   const setBaseColor = useThemeStore((s) => s.setBaseColor);
   const baseColor = defaultTheme
     ? normalizeThemeColor(defaultTheme)
@@ -37,7 +36,7 @@ export function ThemeWrapper({
       )}
       style={
         {
-          "--radius": `${defaultTheme ? 0.5 : baseRadius}rem`,
+          "--radius": `0.5rem`,
         } as React.CSSProperties
       }
     >

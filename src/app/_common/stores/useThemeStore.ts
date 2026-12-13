@@ -39,10 +39,8 @@ export function normalizeThemeColor(color: string): ThemeColor {
 type ThemeConfig = {
   baseMode: "light" | "dark" | "system";
   baseColor: ThemeColor;
-  baseRadius: number;
   setBaseColor: (baseColor: ThemeConfig["baseColor"]) => void;
   setBaseMode: (baseMode: ThemeConfig["baseMode"]) => void;
-  setBaseRadius: (baseRadius: ThemeConfig["baseRadius"]) => void;
 };
 
 export const useThemeStore = create(
@@ -50,11 +48,8 @@ export const useThemeStore = create(
     (set) => ({
       baseColor: "yellow",
       baseMode: "dark",
-      baseRadius: 0.5,
       setBaseColor: (baseColor: ThemeConfig["baseColor"]) => set({ baseColor }),
       setBaseMode: (baseMode: ThemeConfig["baseMode"]) => set({ baseMode }),
-      setBaseRadius: (baseRadius: ThemeConfig["baseRadius"]) =>
-        set({ baseRadius }),
     }),
     {
       name: "them-config",

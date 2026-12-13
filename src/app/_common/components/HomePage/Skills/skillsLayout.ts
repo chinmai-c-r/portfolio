@@ -23,6 +23,7 @@ export const platformRow1 = [
   "Vercel",
   "LangChain",
   "LLMs",
+  "Snowflake",
 ] as const;
 
 export const platformRow2 = [
@@ -31,6 +32,8 @@ export const platformRow2 = [
   "System Design",
   "Git",
   "Vitest",
+  "Fivetran",
+  "Apache Spark",
 ] as const;
 
 /** Decorative trunk + branches (viewBox 0 0 100 100, object-fit stretch) */

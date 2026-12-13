@@ -22,17 +22,13 @@ const colors = THEME_COLORS.map((name) => ({
   id: name,
 }));
 
-const radiusOptions = [0, 0.3, 0.5, 0.75, 1.0];
-
 export default function ThemeManager() {
   const { setTheme } = useTheme();
   const {
     baseColor,
-    baseRadius,
     baseMode,
     setBaseColor,
     setBaseMode,
-    setBaseRadius,
   } = useThemeStore();
 
   function setMode(mode: typeof baseMode) {
@@ -60,22 +56,6 @@ export default function ThemeManager() {
               >
                 <div className={`h-4 w-4 rounded-full ${color.value}`} />
                 <span>{color.name}</span>
-              </Button>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h3 className="mb-2 text-lg font-semibold">Radius</h3>
-          <div className="flex space-x-2">
-            {radiusOptions.map((radius) => (
-              <Button
-                key={radius}
-                variant="outline"
-                className={baseRadius === radius ? "ring-2 ring-primary" : ""}
-                onClick={() => setBaseRadius(radius)}
-              >
-                {radius}
               </Button>
             ))}
           </div>

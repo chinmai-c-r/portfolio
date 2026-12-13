@@ -4,7 +4,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Image from "next/image";
 import { Link } from "react-scroll";
 import { Button } from "@/components/ui/button";
-import ParticleField from "../fx/ParticleField";
+import SystemFlow from "../fx/SystemFlow";
 import ScrambleText from "../fx/ScrambleText";
 import Typewriter from "../fx/Typewriter";
 
@@ -33,11 +33,7 @@ const HeroSection = () => {
         my.set(e.clientY / window.innerHeight - 0.5);
       }}
     >
-      <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.35)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.35)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_50%,transparent_100%)]"
-        aria-hidden
-      />
-      <ParticleField className="opacity-60" />
+      <SystemFlow className="opacity-60 max-sm:opacity-30" />
       <motion.div
         style={{ x: blobX, y: blobY }}
         className="pointer-events-none absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-primary/20 blur-[120px]"
@@ -62,7 +58,7 @@ const HeroSection = () => {
             <div className="relative rounded-3xl border border-primary/30 bg-card/40 p-3 shadow-[0_20px_60px_-25px_hsl(var(--primary)/0.55)] backdrop-blur-md">
               <div className="relative h-[100px] w-[100px] overflow-hidden rounded-2xl ring-2 ring-primary/25 ring-offset-2 ring-offset-background">
                 <Image
-                  src="/images/image.png"
+                  src="/images/image.jpeg"
                   alt="Chinmai C R"
                   width={100}
                   height={100}

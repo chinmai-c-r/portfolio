@@ -1,10 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import ParticleField from "../../fx/ParticleField";
 import SkillsMindMap from "./SkillsMindMap";
 
 const SkillsSection = () => (
-  <section id="skills-section" className="relative border-t border-border/30 px-4 pb-24 pt-28 md:px-6 md:pt-32">
+  <section id="skills-section" className="relative isolate border-t border-border/30 px-4 pb-24 pt-28 md:px-6 md:pt-32">
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.35)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.35)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_45%,#000_50%,transparent_100%)]" />
+      <ParticleField className="opacity-60" />
+    </div>
     <motion.p
       className="text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground"
       initial={{ opacity: 0, y: 12 }}
