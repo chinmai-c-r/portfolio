@@ -36,8 +36,12 @@ export const principles: Principle[] = [
   },
 ];
 
-export const metrics = [
+export type Metric =
+  | { to: number; suffix: string; label: string }
+  | { text: string; label: string };
+
+export const metrics: Metric[] = [
   { to: 6, suffix: "+", label: "Years building product" },
-  { to: 5, suffix: "B+", label: "Pipeline records shipped" },
+  { text: "High-traffic", label: "Experience at scale" },
   { to: 5, suffix: "", label: "Teams · startup → enterprise" },
-] as const;
+];

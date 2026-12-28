@@ -17,6 +17,8 @@ export type Project = {
   preview?: ProjectPreview;
   /** Host + path shown in the work-section browser chrome (no scheme). */
   previewUrl: string;
+  /** Embed the real site (scaled iframe) instead of an image/mock preview. */
+  liveUrl?: string;
   link: string | null;
   technologies: string[];
 };
@@ -129,8 +131,9 @@ export const projects: Project[] = [
       "My personal product: an AI-powered fitness community app. Share recipes, snap a photo for instant AI calorie and protein counts, get workouts built around your goals, and stay consistent with streaks and community likes. Designed, built and shipped end to end.",
     note: "Shipped solo",
     images: ["/images/crazy-rep/hero.png"],
-    previewUrl: "app.crchinmai.com/home",
-    link: "https://www.crchinmai.com/",
+    previewUrl: "www.crazyrep.crchinmai.com",
+    liveUrl: "https://www.crazyrep.crchinmai.com/",
+    link: "https://www.crazyrep.crchinmai.com/",
     technologies: ["AI Vision", "Calorie Scanner", "Workouts", "Community"],
   },
 ];

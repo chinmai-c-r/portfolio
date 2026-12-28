@@ -1,11 +1,20 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import Image from "next/image";
+import { useRef } from "react";
 import { Link } from "react-scroll";
 import { Button } from "@/components/ui/button";
 import SystemFlow from "../fx/SystemFlow";
-import ScrambleText from "../fx/ScrambleText";
+import Magnetic from "../fx/Magnetic";
+import ParticleText from "../fx/ParticleText";
 import Typewriter from "../fx/Typewriter";
 
 const highlights = [
@@ -14,7 +23,34 @@ const highlights = [
   { value: "Bengaluru", label: "Hybrid · India" },
 ];
 
+/** Words rise out of a mask one after another. */
+function RiseWords({ text, delay = 0 }: { text: string; delay?: number }) {
+  return (
+    <>
+      {text.split(" ").map((word, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+          <motion.span
+            className="inline-block"
+            initial={{ y: "110%", rotate: 6 }}
+            animate={{ y: 0, rotate: 0 }}
+            transition={{ delay: delay + i * 0.08, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {word}
+            {"\u00a0"}
+          </motion.span>
+        </span>
+      ))}
+    </>
+  );
+}
+
 const HeroSection = () => {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const exitY = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const exitScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
+  const exitOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 60, damping: 20 });
@@ -23,10 +59,15 @@ const HeroSection = () => {
   const blobY = useTransform(sy, (v) => v * -40);
   const cardX = useTransform(sx, (v) => v * 16);
   const cardY = useTransform(sy, (v) => v * 16);
+  // Cursor spotlight that lights up a grid under the pointer.
+  const spotX = useTransform(sx, (v) => `${(v + 0.5) * 100}%`);
+  const spotY = useTransform(sy, (v) => `${(v + 0.5) * 100}%`);
+  const spotMask = useMotionTemplate`radial-gradient(280px circle at ${spotX} ${spotY}, black, transparent 75%)`;
 
   return (
     <section
       id="hero"
+      ref={heroRef}
       className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 pb-16 pt-24 sm:px-6 sm:pt-28"
       onPointerMove={(e) => {
         mx.set(e.clientX / window.innerWidth - 0.5);
@@ -34,6 +75,11 @@ const HeroSection = () => {
       }}
     >
       <SystemFlow className="opacity-60 max-sm:opacity-30" />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 max-sm:hidden [background-image:linear-gradient(hsl(var(--primary)/0.35)_1px,transparent_1px),linear-gradient(90deg,hsl(var(--primary)/0.35)_1px,transparent_1px)] [background-size:44px_44px]"
+        style={{ maskImage: spotMask, WebkitMaskImage: spotMask }}
+      />
       <motion.div
         style={{ x: blobX, y: blobY }}
         className="pointer-events-none absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-primary/20 blur-[120px]"
@@ -44,32 +90,37 @@ const HeroSection = () => {
       />
 
       <motion.div
-        className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-10 lg:grid-cols-[minmax(0,220px)_1fr] lg:gap-14"
-        initial={{ opacity: 0, y: 28 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 mx-auto grid w-full max-w-5xl items-center gap-10 lg:grid-cols-[minmax(0,240px)_1fr] lg:gap-14"
+        style={{ y: exitY, scale: exitScale, opacity: exitOpacity }}
       >
         <motion.div
           className="mx-auto flex w-full max-w-[220px] flex-col items-center gap-5 lg:mx-0"
           style={{ x: cardX, y: cardY }}
         >
-          <div className="relative">
-            <span className="absolute -inset-3 rounded-[1.75rem] bg-gradient-to-br from-primary/50 via-primary/10 to-transparent opacity-80 blur-md" />
+          <motion.div
+            className="relative"
+            initial={{ scale: 0, rotate: -25 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: "spring", stiffness: 160, damping: 14, delay: 0.15 }}
+          >
+            <span className="absolute -inset-3 rounded-[1.75rem] bg-gradient-to-br from-primary/60 via-primary/10 to-transparent opacity-80 blur-md motion-safe:animate-pulse" />
             <div className="relative rounded-3xl border border-primary/30 bg-card/40 p-3 shadow-[0_20px_60px_-25px_hsl(var(--primary)/0.55)] backdrop-blur-md">
-              <div className="relative h-[100px] w-[100px] overflow-hidden rounded-2xl ring-2 ring-primary/25 ring-offset-2 ring-offset-background">
+              <div className="relative h-[110px] w-[110px] overflow-hidden rounded-2xl ring-2 ring-primary/25 ring-offset-2 ring-offset-background">
                 <Image
                   src="/images/image.jpeg"
                   alt="Chinmai C R"
-                  width={100}
-                  height={100}
+                  width={110}
+                  height={110}
                   className="h-full w-full object-cover object-[center_30%]"
                   priority
                   unoptimized
                 />
               </div>
             </div>
-            <span className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full border-2 border-background bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.6)]" title="Open to opportunities" />
-          </div>
+            <span className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full border-2 border-background bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.6)]" title="Open to opportunities">
+              <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/70" />
+            </span>
+          </motion.div>
 
           <ul className="grid w-full gap-2.5 text-center text-sm sm:text-base">
             {highlights.map((item, i) => (
@@ -99,12 +150,17 @@ const HeroSection = () => {
           </motion.p>
 
           <h1 className="text-[clamp(2.65rem,6.8vw,4.85rem)] font-extrabold leading-[1.05] tracking-tight">
-            Hi, I&apos;m{" "}
-            <ScrambleText
-              text="Chinmai"
-              className="bg-gradient-to-r from-primary via-foreground to-primary bg-[length:200%_auto] bg-clip-text text-transparent animate-[shimmer_4s_linear_infinite]"
-            />
+            <RiseWords text="Hi, I'm" delay={0.1} />
+            <ParticleText text="Chinmai" className="text-primary" />
           </h1>
+          <motion.p
+            className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground/70 max-lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 2.2 }}
+          >
+            ↑ wave at my name · click to scatter it
+          </motion.p>
 
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -140,25 +196,26 @@ const HeroSection = () => {
             className="mt-8 flex flex-wrap justify-center gap-3 sm:gap-4 lg:justify-start"
           >
             <Link to="portfolio-section" smooth duration={800} offset={-70}>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                <Button size="lg" className="h-12 px-7 text-lg font-semibold shadow-lg shadow-primary/15 sm:h-[3.25rem] sm:text-xl">
+              <Magnetic>
+                <Button size="lg" className="group relative h-12 overflow-hidden px-7 text-lg font-semibold shadow-[0_0_40px_-8px_hsl(var(--primary))] sm:h-[3.25rem] sm:text-xl">
+                  <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent motion-safe:animate-[hero-shine_3.2s_ease-in-out_infinite]" />
                   Explore My Work
                 </Button>
-              </motion.div>
+              </Magnetic>
             </Link>
             <Link to="about-section" smooth duration={800} offset={-70}>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+              <Magnetic>
                 <Button size="lg" variant="outline" className="h-12 px-7 text-lg font-semibold sm:h-[3.25rem] sm:text-xl">
                   How I Work
                 </Button>
-              </motion.div>
+              </Magnetic>
             </Link>
             <Link to="contact-section" smooth duration={800}>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+              <Magnetic>
                 <Button size="lg" variant="ghost" className="h-12 px-7 text-lg font-semibold sm:h-[3.25rem] sm:text-xl">
                   Say Hello
                 </Button>
-              </motion.div>
+              </Magnetic>
             </Link>
           </motion.div>
         </div>
@@ -176,6 +233,7 @@ const HeroSection = () => {
           transition={{ repeat: Infinity, duration: 1.6 }}
         />
       </motion.div>
+      <style>{`@keyframes hero-shine { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }`}</style>
     </section>
   );
 };

@@ -4,13 +4,14 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
+  useSpring,
   useTransform,
 } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { experiences } from "./utils";
 import JourneyVine from "./JourneyVine";
-import ConstellationField from "../../fx/ConstellationField";
+import MyceliumField from "../../fx/MyceliumField";
 
 const NAV_OFFSET = 72;
 /** Oldest role on the left → present on the right */
@@ -26,28 +27,28 @@ const SECTION_VH = Math.round((COUNT + 0.55) * 82);
 const pad = (n: number) => String(n).padStart(2, "0");
 const periodLabel = (period: string, type: string) => `${period} · ${type}`;
 
-/** Sticky aurora + living constellation that stays on screen while the desk scrolls. */
+/** Sticky generative root network + dot grid + grain — the "branching out" world the trail lives in. */
 function JourneyBackdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
+        {/* Dot grid that fades out toward the edges */}
+        <div className="absolute inset-0 opacity-50 [background-image:radial-gradient(hsl(var(--foreground)/0.22)_1px,transparent_1.4px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_45%,black,transparent)]" />
+        {/* Slowly rotating conic glow */}
         <motion.div
-          className="absolute -left-[10%] top-[5%] h-[34rem] w-[34rem] rounded-full bg-primary/25 blur-[130px]"
-          animate={{ x: [0, 180, -40, 0], y: [0, 120, 260, 0], scale: [1, 1.25, 0.9, 1] }}
-          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute left-1/2 top-1/2 h-[140vmax] w-[140vmax] -translate-x-1/2 -translate-y-1/2 opacity-[0.16] blur-3xl will-change-transform [background:conic-gradient(from_0deg,transparent_0deg,hsl(var(--primary))_60deg,transparent_140deg,hsl(var(--primary)/0.6)_220deg,transparent_300deg)]"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
         />
-        <motion.div
-          className="absolute -right-[8%] bottom-[0%] h-[30rem] w-[30rem] rounded-full bg-primary/20 blur-[140px]"
-          animate={{ x: [0, -200, 60, 0], y: [0, -160, -40, 0], scale: [1, 0.85, 1.2, 1] }}
-          transition={{ duration: 32, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute left-[40%] top-[30%] h-[22rem] w-[22rem] rounded-full bg-foreground/10 blur-[120px]"
-          animate={{ x: [0, 120, -120, 0], y: [0, -90, 90, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <ConstellationField className="opacity-80" />
-        <div className="absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_40%,hsl(var(--background)/0.75)_100%)]" />
+        <MyceliumField className="opacity-55" />
+        {/* Film grain */}
+        <svg className="absolute inset-0 h-full w-full opacity-[0.07] mix-blend-overlay">
+          <filter id="journey-grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#journey-grain)" />
+        </svg>
+        <div className="absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_45%,hsl(var(--background)/0.85)_100%)]" />
       </div>
     </div>
   );
@@ -78,12 +79,14 @@ const ExperienceSection = () => {
     offset: ["start start", "end end"],
   });
 
+  // Spring-smoothed scroll so the track and trail glide instead of stepping with the wheel.
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 80, damping: 24, mass: 0.6, restDelta: 0.00005 });
   const lastPan = ((COUNT - 1) / COUNT) * 100;
-  const trackX = useTransform(scrollYProgress, [PAN_START, PAN_END], ["0%", `-${lastPan}%`]);
-  const trailProgress = useTransform(scrollYProgress, [PAN_START, PAN_END], [0, 1]);
-  const futureProgress = useTransform(scrollYProgress, [PAN_END, FUTURE_END], [0, 1]);
+  const trackX = useTransform(smoothProgress, [PAN_START, PAN_END], ["0%", `-${lastPan}%`]);
+  const trailProgress = useTransform(smoothProgress, [PAN_START, PAN_END], [0, 1]);
+  const futureProgress = useTransform(smoothProgress, [PAN_END, FUTURE_END], [0, 1]);
 
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
+  useMotionValueEvent(smoothProgress, "change", (v) => {
     const u = Math.max(0, Math.min(1, (v - PAN_START) / (PAN_END - PAN_START)));
     setActiveIndex(Math.min(COUNT - 1, Math.round(u * (COUNT - 1))));
   });
@@ -94,7 +97,7 @@ const ExperienceSection = () => {
     <section
       id="experience-section"
       ref={sectionRef}
-      className="relative isolate mb-16 overflow-x-clip border-t border-border/40 bg-gradient-to-b from-secondary/30 via-background to-secondary/20 lg:mb-24"
+      className="relative isolate mb-16 overflow-x-clip border-t border-border/40 bg-background lg:mb-24"
       style={deskReady && deskMode ? { height: `${SECTION_VH}vh` } : undefined}
       aria-label="My journey"
     >
@@ -147,7 +150,7 @@ function JourneyDesk({
         </div>
       </header>
 
-      <div className="relative mt-2 w-full h-[min(calc(70vh+100px),calc(100vh-12.5rem+100px))] overflow-x-clip overflow-y-hidden rounded-2xl border border-border/50 bg-background/40 shadow-inner">
+      <div className="relative mt-2 w-full h-[min(calc(70vh+100px),calc(100vh-12.5rem+100px))] overflow-x-clip overflow-y-hidden rounded-2xl border border-border/40 bg-background/30 shadow-[inset_0_1px_0_hsl(var(--foreground)/0.06)] backdrop-blur-[2px]">
         <motion.div
           className="absolute inset-y-0 left-0 z-0 flex items-start will-change-transform"
           style={{ width: `${COUNT * PANEL_VW}vw`, x: trackX }}

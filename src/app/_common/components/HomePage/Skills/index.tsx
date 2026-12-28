@@ -1,54 +1,101 @@
 "use client";
 
 import { motion } from "framer-motion";
-import ParticleField from "../../fx/ParticleField";
-import SkillsMindMap from "./SkillsMindMap";
+import { useState } from "react";
+import SkillsGlobe, { CATEGORIES, SKILLS, type Category } from "./SkillsGlobe";
 
-const SkillsSection = () => (
-  <section id="skills-section" className="relative isolate border-t border-border/30 px-4 pb-24 pt-28 md:px-6 md:pt-32">
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.35)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.35)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_45%,#000_50%,transparent_100%)]" />
-      <ParticleField className="opacity-60" />
-    </div>
-    <motion.p
-      className="text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground"
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-    >
-      Stack map
-    </motion.p>
-    <motion.h2
-      className="mt-3 text-center text-4xl font-bold tracking-tight md:text-5xl"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: 0.05 }}
-    >
-      My <span className="text-primary">Skills</span>
-    </motion.h2>
+const SkillsSection = () => {
+  const [focus, setFocus] = useState<Category | null>(null);
+  const [pinned, setPinned] = useState<Category | null>(null);
+  const active = focus ?? pinned;
 
-    <motion.p
-      className="mx-auto mt-4 max-w-xl text-center text-muted-foreground"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ delay: 0.12 }}
-    >
-      A living map of what I ship with—frontend on the left, backend on the right, platform &amp; AI
-      below.
-    </motion.p>
+  return (
+    <section id="skills-section" className="relative isolate overflow-x-clip border-t border-border/30 pb-28 pt-28 md:pt-32">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(hsl(var(--foreground)/0.12)_1px,transparent_1.4px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_55%_at_50%_45%,#000_30%,transparent_100%)]" />
+        <div className="absolute left-1/2 top-[45%] h-[38rem] w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[140px]" />
+      </div>
 
-    <motion.div
-      className="mt-12 md:mt-14"
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <SkillsMindMap />
-    </motion.div>
-  </section>
-);
+      <div className="px-4 md:px-6">
+        <motion.p
+          className="text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground"
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          Stack map
+        </motion.p>
+        <motion.h2
+          className="mt-3 text-center text-4xl font-bold tracking-tight md:text-5xl"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.05 }}
+        >
+          My <span className="text-primary">Skills</span>
+        </motion.h2>
+        <motion.p
+          className="mx-auto mt-4 max-w-xl text-center text-muted-foreground"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.12 }}
+        >
+          A whole world of tools I ship with. Spin it, fling it, or pick a lane.
+        </motion.p>
+
+        {/* Category filters: hover to preview, click to pin */}
+        <motion.div
+          className="mt-8 flex flex-wrap justify-center gap-2"
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          onPointerLeave={() => setFocus(null)}
+        >
+          {CATEGORIES.map((c) => {
+            const on = active === c.id;
+            const count = SKILLS.filter((s) => s.cat === c.id).length;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                onPointerEnter={() => setFocus(c.id)}
+                onClick={() => setPinned((p) => (p === c.id ? null : c.id))}
+                aria-pressed={pinned === c.id}
+                className="relative rounded-full border border-primary/40 px-4 py-2 font-mono text-xs uppercase tracking-widest transition-colors"
+                style={{ filter: `hue-rotate(${c.hue}deg)` }}
+              >
+                {on ? (
+                  <motion.span
+                    layoutId="skills-chip"
+                    className="absolute inset-0 rounded-full bg-primary shadow-[0_0_24px_hsl(var(--primary)/0.7)]"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                ) : null}
+                <span className={`relative ${on ? "text-primary-foreground" : "text-primary"}`}>
+                  {c.label} <span className="opacity-60">· {count}</span>
+                </span>
+              </button>
+            );
+          })}
+        </motion.div>
+
+        <motion.div
+          className="mt-4"
+          initial={{ opacity: 0, scale: 0.6, rotate: -20 }}
+          whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ type: "spring", stiffness: 70, damping: 14 }}
+        >
+          <SkillsGlobe focus={active} />
+        </motion.div>
+        <p className="-mt-2 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground/70">
+          Drag to spin · hover a skill to pause
+        </p>
+      </div>
+    </section>
+  );
+};
 
 export default SkillsSection;

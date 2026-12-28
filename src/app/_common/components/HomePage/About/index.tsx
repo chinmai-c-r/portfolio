@@ -150,7 +150,7 @@ const About = () => {
             {metrics.map((m) => (
               <li key={m.label} className="px-5 py-8 text-center sm:py-10">
                 <p className="text-4xl font-extrabold tabular-nums tracking-tight text-primary">
-                  <Counter to={m.to} suffix={m.suffix} />
+                  {"text" in m ? m.text : <Counter to={m.to} suffix={m.suffix} />}
                 </p>
                 <p className="mt-2 text-sm leading-snug text-muted-foreground">
                   {m.label}
