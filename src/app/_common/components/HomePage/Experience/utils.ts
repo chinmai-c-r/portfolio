@@ -76,19 +76,6 @@ const base: Omit<Experience, "type">[] = [
       "Optimized applications for smooth interactions and fast load times, reducing average page load time by 20%.",
       "Built Retool dashboards for key metrics and insights into website performance and user behavior.",
     ]
-  },
-  {
-    "company": "Shopgro",
-    "role": "Engineer Intern",
-    "logo": "/images/logo/shopgro_logo.webp",
-    "period": "Jan 2020 - Jun 2020",
-    "summary": null,
-    "points": [
-      "Collaborated with development and design on cataloging and search features for web and mobile.",
-      "Built responsive React components and product-detail pages; handled maintenance and bug fixes.",
-      "Wired REST APIs into catalog views for product and store data.",
-      "Added tests and fixed regressions in search and listing flows before releases.",
-    ]
   }
 ];
 

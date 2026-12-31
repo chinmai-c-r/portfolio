@@ -48,3 +48,25 @@ export const TREE_PATHS = [
   "M 50 72 C 58 76, 78 78, 88 80",
   "M 12 80 L 88 80",
 ];
+export type Category = "frontend" | "backend" | "platform";
+
+/** Each skill group lives in its own region of the brain. */
+export const CATEGORIES: {
+  id: Category;
+  label: string;
+  lobe: string;
+  trait: string;
+  hue: number;
+}[] = [
+  { id: "frontend", label: "Frontend", lobe: "Right hemisphere", trait: "creative", hue: 188 },
+  { id: "backend", label: "Backend", lobe: "Left hemisphere", trait: "logical", hue: 152 },
+  { id: "platform", label: "Platform & AI", lobe: "Occipital lobe", trait: "vision", hue: 272 },
+];
+
+export const hueOf = (c: Category) => CATEGORIES.find((x) => x.id === c)?.hue ?? 188;
+
+export const SKILLS: { label: string; cat: Category }[] = [
+  ...frontendRows.flat().map((label) => ({ label, cat: "frontend" as const })),
+  ...backendRows.flat().map((label) => ({ label, cat: "backend" as const })),
+  ...[...platformRow1, ...platformRow2].map((label) => ({ label, cat: "platform" as const })),
+];
